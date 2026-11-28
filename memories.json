@@ -1,0 +1,170 @@
+{
+  "voiceNote": {
+    "url": "./assets/birthday-voice.mp3",
+    "title": {
+      "my": "ဘေဘီ့အတွက် ကို့မွေးနေ့ဆုတောင်းအသံလေး",
+      "en": "Birthday Wishes in My Voice"
+    },
+    "subtitle": {
+      "my": "နားကြပ်လေးတပ်ပြီးဖြစ်ဖြစ် ဖုန်းအသံဖွင့်ပြီးဖြစ်ဖြစ် နားထောင်ကြည့်နော် ဘေဘီ 💖",
+      "en": "Put on earphones or turn up your speaker and press play, Baby 💖"
+    }
+  },
+  "constellation": [
+    {
+      "id": "taunggyi-tea",
+      "x": 20,
+      "y": 66,
+      "emoji": "🍵",
+      "photo": "",
+      "date": {
+        "my": "တောင်ကြီး • လက်ဖက်ရည်နွေးနွေးလေး",
+        "en": "Taunggyi • Warm Tea Shop Dates"
+      },
+      "title": {
+        "my": "တောင်ကြီး လက်ဖက်ရည်ဆိုင်လေးတွေ",
+        "en": "Taunggyi Tea Shop Dates"
+      },
+      "story": {
+        "my": "တောင်ကြီးမှာ အတူရှိတုန်းက လက်ဖက်ရည်ဆိုင်လေးထိုင်ပြီး လက်ဖက်ရည်နွေးနွေးလေးသောက်ရင်း စကားတွေအများကြီးပြောပြီး ရယ်မောခဲ့ကြတာလေးတွေကို ကိုအရမ်းသတိရတယ်။",
+        "en": "Sitting across from you at tea shops in Taunggyi, sipping warm tea, talking for hours, and laughing together—I miss those days so much, Baby."
+      }
+    },
+    {
+      "id": "kalaw-trip",
+      "x": 42,
+      "y": 28,
+      "emoji": "🏔️",
+      "photo": "",
+      "date": {
+        "my": "ကလော • တောင်ပေါ်လေညင်းလေး",
+        "en": "Kalaw • Cool Mountain Breeze"
+      },
+      "title": {
+        "my": "ကလောခရီးစဉ်လေး",
+        "en": "Our Kalaw Trip"
+      },
+      "story": {
+        "my": "ကလောရဲ့ အေးမြတဲ့ တောင်ပေါ်လေညင်းလေးအောက်မှာ ဘေဘီနဲ့အတူ လမ်းလျှောက်ရင်း ပျော်ခဲ့ရတဲ့ ခရီးစဉ်လေးက ကို့အတွက် ဘယ်တော့မှ မမေ့နိုင်တဲ့ အမှတ်တရပါပဲ။",
+        "en": "Walking side by side with you under the cool mountain air of Kalaw—one of the happiest and most unforgettable trips of my life, Baby."
+      }
+    },
+    {
+      "id": "ldr-year",
+      "x": 65,
+      "y": 62,
+      "emoji": "📱",
+      "photo": "",
+      "date": {
+        "my": "တစ်နှစ်ကျော် အဝေးကအချစ်",
+        "en": "Over a Year of LDR"
+      },
+      "title": {
+        "my": "တစ်နှစ်ကျော် ဝေးနေရတဲ့ အလွမ်းတွေ",
+        "en": "Over a Year Miles Apart"
+      },
+      "story": {
+        "my": "တစ်နှစ်ကျော် ဝေးနေရလို့ လူချင်းမတွေ့ရသေးပေမယ့် Video Call လေးတွေ၊ ညဘက်စကားပြောဖြစ်တာလေးတွေနဲ့ ပြန်တွေ့မယ့်ရက်ကို ကိုအမြဲ ရေတွက်နေတယ်နော် ဘေဘီ။",
+        "en": "Even after over a year apart, our late-night video calls and chats keep my heart right next to yours as I count down the days until we meet again."
+      }
+    },
+    {
+      "id": "sweet-24",
+      "x": 82,
+      "y": 26,
+      "emoji": "🎂",
+      "photo": "",
+      "date": {
+        "my": "29 . 11 . 2026 • Sweet 24",
+        "en": "29 . 11 . 2026 • Sweet 24"
+      },
+      "title": {
+        "my": "ချစ်ရတဲ့ ဘေဘီ့ ၂၄ နှစ်ပြည့်",
+        "en": "Your Sweet 24th Birthday"
+      },
+      "story": {
+        "my": "ဒီနှစ်မွေးနေ့မှာ အနားမှာ မရှိပေးနိုင်သေးပေမယ့် နောင်လာမယ့် မွေးနေ့တိုင်းနဲ့ ခရီးတွေအများကြီးကို ဘေဘီနဲ့အတူတူ ဖြတ်သန်းသွားမယ်နော် 💝။",
+        "en": "I am sorry I cannot be beside you on this birthday yet, Baby, but I promise so many more birthdays and adventures together ahead 💝."
+      }
+    }
+  ],
+  "scratchCards": [
+    {
+      "id": "sc-1",
+      "photo": "",
+      "emoji": "🍵",
+      "label": {
+        "my": "လျှို့ဝှက်ကတ် ၁ • ခြစ်ကြည့်ပါ ✨",
+        "en": "Secret Card 1 • Scratch Me ✨"
+      },
+      "note": {
+        "my": "ပြန်တွေ့တဲ့နေ့ကျရင် တောင်ကြီးလက်ဖက်ရည်ဆိုင်လေးမှာ အကြာကြီးထိုင်ပြီး အလွမ်းတွေအကုန် ပြန်ပြောကြမယ်နော် ဘေဘီ 💛",
+        "en": "The day we reunite, let’s sit at a cozy Taunggyi tea shop for hours and make up for every single day we missed, Baby 💛"
+      }
+    },
+    {
+      "id": "sc-2",
+      "photo": "",
+      "emoji": "🏔️",
+      "label": {
+        "my": "လျှို့ဝှက်ကတ် ၂ • ခြစ်ကြည့်ပါ ✨",
+        "en": "Secret Card 2 • Scratch Me ✨"
+      },
+      "note": {
+        "my": "ကလောလို အေးအေးချမ်းချမ်း ခရီးလေးတွေ ဘေဘီနဲ့အတူ နောက်ထပ်အများကြီး ထပ်သွားဖို့ ကိုအမြဲစိတ်ကူးယဉ်နေတယ် ✨",
+        "en": "I keep dreaming about taking many more peaceful trips together with you just like our Kalaw trip ✨"
+      }
+    },
+    {
+      "id": "sc-3",
+      "photo": "",
+      "emoji": "💝",
+      "label": {
+        "my": "လျှို့ဝှက်ကတ် ၃ • ခြစ်ကြည့်ပါ ✨",
+        "en": "Secret Card 3 • Scratch Me ✨"
+      },
+      "note": {
+        "my": "တစ်နှစ်ကျော် ဝေးနေပေမယ့် ကို့အချစ်တွေက တစ်ရက်မှ မလျော့ဘဲ တစ်နေ့ထက်တစ်နေ့ ပိုတိုးလာနေတာ ဘေဘီသိလား 😚💖",
+        "en": "Even after over a year apart, my love for you has never faded for a single second—it only grows deeper every day, Baby 😚💖"
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-1",
+      "photo": "",
+      "gradient": "from-[#3a1c4a] via-[#7c3462] to-[#f4a29e]",
+      "caption": {
+        "my": "ကိုအချစ်ဆုံး ဘေဘီ့ရဲ့ အပြုံးလေး ✨",
+        "en": "My favorite smile in the whole world ✨"
+      }
+    },
+    {
+      "id": "gal-2",
+      "photo": "",
+      "gradient": "from-[#1f1638] via-[#5e4b8b] to-[#f6d38b]",
+      "caption": {
+        "my": "ကလောခရီးစဉ်တုန်းက အမှတ်တရ 🏔️",
+        "en": "Sweet memories from Kalaw 🏔️"
+      }
+    },
+    {
+      "id": "gal-3",
+      "photo": "",
+      "gradient": "from-[#2e1233] via-[#9c3664] to-[#ff9ec4]",
+      "caption": {
+        "my": "တောင်ကြီး လက်ဖက်ရည်ဆိုင် Date လေး 🍵",
+        "en": "Cozy Taunggyi tea shop vibes 🍵"
+      }
+    },
+    {
+      "id": "gal-4",
+      "photo": "",
+      "gradient": "from-[#191330] via-[#6d326d] to-[#f4a29e]",
+      "caption": {
+        "my": "အမြဲလှနေတဲ့ ကို့ရဲ့ ဘေဘီလေး 💝",
+        "en": "Always glowing, my dearest Baby 💝"
+      }
+    }
+  ]
+}
