@@ -2001,55 +2001,62 @@
       aria-hidden="true"
     >
       <div
-        class="glass-card rounded-3xl max-w-2xl w-full max-h-[90dvh] flex flex-col overflow-hidden bg-[#0c0a16]"
+        class="glass-card rounded-3xl max-w-2xl w-full max-h-[92dvh] flex flex-col overflow-hidden bg-[#0b0915] border border-champagne/25 shadow-2xl"
       >
         <!-- Admin Header -->
         <div
-          class="flex items-center justify-between px-5 py-4 border-b border-white/10 shrink-0"
+          class="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/10 shrink-0 bg-white/[0.02]"
         >
-          <div>
-            <h3
-              class="font-sans text-base sm:text-lg font-bold text-champagne flex items-center gap-2"
-            >
-              <span>🔐</span> Secret GitHub Admin Mode
-            </h3>
-            <p class="text-[11px] text-white/55">
-              Edit memories, photos & voice note directly to GitHub Pages
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3
+                class="font-sans text-base sm:text-lg font-bold text-champagne flex items-center gap-1.5"
+              >
+                <span>🔐</span> Secret GitHub Admin
+              </h3>
+              <span
+                id="ghConnBadge"
+                class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-white/70 border border-white/10"
+              >
+                Not Configured
+              </span>
+            </div>
+            <p class="text-[11px] text-white/55 mt-0.5 truncate">
+              Manage Baby's photos, starry memories, scratch cards &amp; voice
+              note live
             </p>
           </div>
           <button
             id="closeAdminBtn"
             type="button"
-            class="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-white cursor-pointer"
+            aria-label="Close admin panel"
+            class="w-11 h-11 rounded-full glass-pill flex items-center justify-center text-white hover:bg-white/15 active:scale-95 transition cursor-pointer shrink-0"
           >
             ✕
           </button>
         </div>
 
         <!-- Admin Scrollable Body -->
-        <div class="p-5 overflow-y-auto space-y-5 text-sm font-sans">
-          <!-- GitHub Credentials Box (Stored in localStorage only) -->
+        <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-sm font-sans">
+          <!-- Collapsible GitHub Settings Bar -->
           <details
             id="ghConfigDetails"
-            open
-            class="rounded-2xl bg-white/5 border border-white/10 p-4"
+            class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 sm:p-4"
           >
             <summary
-              class="cursor-pointer font-semibold text-rosegold flex items-center justify-between"
+              class="cursor-pointer font-semibold text-xs sm:text-sm text-rosegold flex items-center justify-between select-none list-none"
             >
-              <span
-                >⚙️ GitHub Repository Settings (Saved locally on your
-                device)</span
-              >
-              <span
-                id="ghConnBadge"
-                class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-white/70"
-                >Not Tested</span
-              >
+              <span class="flex items-center gap-2">
+                <span>⚙️</span> GitHub Repository Settings
+              </span>
+              <span class="text-[11px] text-white/50">Tap to expand ▾</span>
             </summary>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3.5">
               <div>
-                <label class="block text-xs text-white/65 mb-1"
+                <label
+                  for="ghOwner"
+                  class="block text-[11px] text-white/65 mb-1"
                   >GitHub Username</label
                 >
                 <input
@@ -2060,7 +2067,7 @@
                 />
               </div>
               <div>
-                <label class="block text-xs text-white/65 mb-1"
+                <label for="ghRepo" class="block text-[11px] text-white/65 mb-1"
                   >Repository Name</label
                 >
                 <input
@@ -2071,7 +2078,11 @@
                 />
               </div>
               <div>
-                <label class="block text-xs text-white/65 mb-1">Branch</label>
+                <label
+                  for="ghBranch"
+                  class="block text-[11px] text-white/65 mb-1"
+                  >Branch</label
+                >
                 <input
                   id="ghBranch"
                   type="text"
@@ -2080,31 +2091,44 @@
                 />
               </div>
               <div>
-                <label class="block text-xs text-white/65 mb-1"
-                  >Personal Access Token (PAT)</label
+                <label
+                  for="ghToken"
+                  class="block text-[11px] text-white/65 mb-1"
+                  >Fine-Grained PAT (Contents: Read &amp; Write)</label
                 >
-                <input
-                  id="ghToken"
-                  type="password"
-                  placeholder="ghp_... or github_pat_..."
-                  class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
-                />
+                <div class="relative flex items-center">
+                  <input
+                    id="ghToken"
+                    type="password"
+                    placeholder="github_pat_... or ghp_..."
+                    class="w-full rounded-xl bg-black/50 border border-white/15 pl-3 pr-10 py-2.5 text-xs text-white focus:border-champagne outline-none"
+                  />
+                  <button
+                    id="toggleTokenVisBtn"
+                    type="button"
+                    aria-label="Show or hide token"
+                    class="absolute right-2 w-8 h-8 rounded-lg flex items-center justify-center text-white/60 hover:text-champagne cursor-pointer"
+                  >
+                    👁️
+                  </button>
+                </div>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2 mt-3">
+
+            <div class="flex flex-wrap items-center gap-2 mt-3.5">
               <button
                 id="saveGhConfigBtn"
                 type="button"
-                class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-xs font-semibold text-white cursor-pointer"
+                class="min-h-[38px] px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 transition text-xs font-semibold text-white cursor-pointer"
               >
-                💾 Save Config
+                💾 Save Locally
               </button>
               <button
                 id="testGhConnBtn"
                 type="button"
-                class="px-4 py-2 rounded-full bg-champagne/20 hover:bg-champagne/30 border border-champagne/40 text-xs font-semibold text-champagne cursor-pointer"
+                class="min-h-[38px] px-4 py-2 rounded-full bg-champagne/20 hover:bg-champagne/30 active:scale-95 transition border border-champagne/40 text-xs font-semibold text-champagne cursor-pointer inline-flex items-center gap-1.5"
               >
-                🔌 Test Connection
+                <span>🔌 Test Connection</span>
               </button>
             </div>
           </details>
@@ -2115,93 +2139,253 @@
             class="hidden rounded-xl px-4 py-2.5 text-xs font-medium bg-white/10 text-champagne border border-champagne/30"
           ></div>
 
-          <!-- Admin Tabs -->
-          <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
-            <button
-              data-admin-tab="constellation"
-              type="button"
-              class="admin-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-champagne text-[#14091a] cursor-pointer"
-            >
-              🌌 Constellation
-            </button>
+          <!-- Crisp 4-Tab Segmented Navigation Bar -->
+          <div
+            class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-black/45 border border-white/10"
+          >
             <button
               data-admin-tab="gallery"
               type="button"
-              class="admin-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/10 text-white/80 cursor-pointer"
+              class="admin-tab-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-rosegold to-champagne text-[#14091a] shadow cursor-pointer transition"
             >
               📸 Her Gallery
             </button>
             <button
+              data-admin-tab="constellation"
+              type="button"
+              class="admin-tab-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold text-white/75 hover:text-white hover:bg-white/5 cursor-pointer transition"
+            >
+              🌌 Starry Memories
+            </button>
+            <button
               data-admin-tab="scratch"
               type="button"
-              class="admin-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/10 text-white/80 cursor-pointer"
+              class="admin-tab-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold text-white/75 hover:text-white hover:bg-white/5 cursor-pointer transition"
             >
               ✨ Scratch Cards
             </button>
             <button
               data-admin-tab="voice"
               type="button"
-              class="admin-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/10 text-white/80 cursor-pointer"
+              class="admin-tab-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold text-white/75 hover:text-white hover:bg-white/5 cursor-pointer transition"
             >
               🎙️ Voice Note
             </button>
           </div>
 
-          <!-- TAB 1: CONSTELLATION MEMORIES -->
-          <div id="adminTab-constellation" class="admin-tab-panel space-y-4">
+          <!-- ===============================================================
+             TAB 1: HER GALLERY (FULL CRUD: ADD, EDIT, PREVIEW, CANCEL, DELETE)
+        ================================================================ -->
+          <div id="adminTab-gallery" class="admin-tab-panel space-y-4">
             <div
-              class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3"
+              id="galFormCard"
+              class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-3 transition-colors"
             >
-              <h4
-                id="constFormHeading"
-                class="text-xs font-bold uppercase tracking-wider text-champagne"
+              <div class="flex items-center justify-between gap-2">
+                <h4
+                  id="galFormHeading"
+                  class="text-xs font-bold uppercase tracking-wider text-champagne"
+                >
+                  Add Photo of Baby
+                </h4>
+                <span
+                  id="galEditBadge"
+                  class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blush/20 text-blush border border-blush/40"
+                ></span>
+              </div>
+
+              <input type="hidden" id="galEditIndex" value="-1" />
+
+              <!-- Live Image Preview Box -->
+              <div
+                id="galPreviewWrap"
+                class="hidden flex items-center gap-3 p-2.5 rounded-xl bg-black/40 border border-white/10"
               >
-                Add / Edit Memory Star
-              </h4>
+                <img
+                  id="galPreviewImg"
+                  src=""
+                  alt="Preview"
+                  class="w-16 h-16 rounded-lg object-cover border border-white/15 shrink-0"
+                />
+                <div class="min-w-0 flex-1">
+                  <p id="galPreviewText" class="text-xs text-white/85 truncate">
+                    Image preview
+                  </p>
+                  <p class="text-[11px] text-white/50">
+                    Replacing the photo is optional when editing
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="galPhotoFile"
+                  class="block text-[11px] text-white/65 mb-1"
+                >
+                  Choose Photo (Auto-compressed to max 1200px JPEG)
+                </label>
+                <input
+                  id="galPhotoFile"
+                  type="file"
+                  accept="image/*"
+                  class="w-full text-xs text-white/70 file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:bg-rosegold/25 file:text-champagne file:font-semibold file:cursor-pointer"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label
+                    for="galCapMy"
+                    class="block text-[11px] text-white/65 mb-1"
+                    >Caption (Burmese)</label
+                  >
+                  <input
+                    id="galCapMy"
+                    type="text"
+                    placeholder="ဥပမာ - ကိုအချစ်ဆုံး ဘေဘီ့အပြုံးလေး ✨"
+                    class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="galCapEn"
+                    class="block text-[11px] text-white/65 mb-1"
+                    >Caption (English)</label
+                  >
+                  <input
+                    id="galCapEn"
+                    type="text"
+                    placeholder="e.g. My favorite smile in the world ✨"
+                    class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
+                  />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  id="saveGalleryItemBtn"
+                  type="button"
+                  class="btn-glow rounded-full px-5 py-2.5 text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                  <span class="btn-label">🚀 Save &amp; Push to GitHub</span>
+                </button>
+                <button
+                  id="cancelGalleryFormBtn"
+                  type="button"
+                  class="min-h-[44px] px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 transition text-xs font-semibold text-white/85 cursor-pointer"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <p
+                class="text-[11px] uppercase tracking-wider text-white/45 font-semibold px-1"
+              >
+                Existing Gallery Photos
+              </p>
+              <div id="adminGalleryList" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+             TAB 2: STARRY MEMORIES (3D CONSTELLATION FULL CRUD)
+        ================================================================ -->
+          <div
+            id="adminTab-constellation"
+            class="admin-tab-panel hidden space-y-4"
+          >
+            <div
+              id="constFormCard"
+              class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-3 transition-colors"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <h4
+                  id="constFormHeading"
+                  class="text-xs font-bold uppercase tracking-wider text-champagne"
+                >
+                  Add Starry Memory
+                </h4>
+                <span
+                  id="constEditBadge"
+                  class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blush/20 text-blush border border-blush/40"
+                ></span>
+              </div>
+
               <input type="hidden" id="constEditIndex" value="-1" />
+
+              <!-- Live Image Preview Box -->
+              <div
+                id="constPreviewWrap"
+                class="hidden flex items-center gap-3 p-2.5 rounded-xl bg-black/40 border border-white/10"
+              >
+                <img
+                  id="constPreviewImg"
+                  src=""
+                  alt="Preview"
+                  class="w-16 h-16 rounded-lg object-cover border border-white/15 shrink-0"
+                />
+                <div class="min-w-0 flex-1">
+                  <p
+                    id="constPreviewText"
+                    class="text-xs text-white/85 truncate"
+                  >
+                    Memory photo preview
+                  </p>
+                  <p class="text-[11px] text-white/50">
+                    Replacing the photo is optional when editing
+                  </p>
+                </div>
+              </div>
+
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
                   id="constTitleMy"
                   type="text"
                   placeholder="Title (Burmese)"
-                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"
+                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
                 />
                 <input
                   id="constTitleEn"
                   type="text"
                   placeholder="Title (English)"
-                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"
+                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
                 />
                 <input
                   id="constDateMy"
                   type="text"
                   placeholder="Date / Place (Burmese)"
-                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"
+                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
                 />
                 <input
                   id="constDateEn"
                   type="text"
                   placeholder="Date / Place (English)"
-                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"
+                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
                 />
               </div>
+
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <textarea
                   id="constStoryMy"
                   rows="2"
                   placeholder="Story (Burmese)"
-                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"
+                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
                 ></textarea>
                 <textarea
                   id="constStoryEn"
                   rows="2"
                   placeholder="Story (English)"
-                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"
+                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
                 ></textarea>
               </div>
+
               <div class="grid grid-cols-3 gap-3 items-center">
                 <div>
-                  <label class="block text-[11px] text-white/60 mb-1"
+                  <label
+                    for="constX"
+                    class="block text-[11px] text-white/60 mb-1"
                     >Star X (10–90%)</label
                   >
                   <input
@@ -2210,11 +2394,13 @@
                     min="10"
                     max="90"
                     value="50"
-                    class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"
+                    class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white focus:border-champagne outline-none"
                   />
                 </div>
                 <div>
-                  <label class="block text-[11px] text-white/60 mb-1"
+                  <label
+                    for="constY"
+                    class="block text-[11px] text-white/60 mb-1"
                     >Star Y (10–90%)</label
                   >
                   <input
@@ -2223,185 +2409,319 @@
                     min="10"
                     max="90"
                     value="50"
-                    class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"
+                    class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white focus:border-champagne outline-none"
                   />
                 </div>
                 <div>
-                  <label class="block text-[11px] text-white/60 mb-1"
+                  <label
+                    for="constEmoji"
+                    class="block text-[11px] text-white/60 mb-1"
                     >Emoji</label
                   >
                   <input
                     id="constEmoji"
                     type="text"
                     value="✨"
-                    class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"
+                    class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white focus:border-champagne outline-none"
                   />
                 </div>
               </div>
+
               <div>
-                <label class="block text-[11px] text-white/60 mb-1"
-                  >Upload Photo (Optional — auto-compressed to JPEG)</label
+                <label
+                  for="constPhotoFile"
+                  class="block text-[11px] text-white/65 mb-1"
+                  >Optional Photo (Max 1200px JPEG)</label
                 >
                 <input
                   id="constPhotoFile"
                   type="file"
                   accept="image/*"
-                  class="w-full text-xs text-white/70 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-rosegold/25 file:text-champagne"
+                  class="w-full text-xs text-white/70 file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:bg-rosegold/25 file:text-champagne file:font-semibold file:cursor-pointer"
                 />
               </div>
-              <div class="flex gap-2">
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
                 <button
                   id="saveConstItemBtn"
                   type="button"
-                  class="btn-glow rounded-full px-5 py-2 text-xs font-bold cursor-pointer"
+                  class="btn-glow rounded-full px-5 py-2.5 text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-2"
                 >
-                  🚀 Save Memory to GitHub
+                  <span class="btn-label">🚀 Save &amp; Push to GitHub</span>
                 </button>
                 <button
-                  id="resetConstFormBtn"
+                  id="cancelConstFormBtn"
                   type="button"
-                  class="px-4 py-2 rounded-full bg-white/10 text-xs text-white cursor-pointer"
+                  class="min-h-[44px] px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 transition text-xs font-semibold text-white/85 cursor-pointer"
                 >
-                  Cancel Edit
+                  Cancel
                 </button>
               </div>
             </div>
 
-            <div id="adminConstList" class="space-y-2"></div>
-          </div>
-
-          <!-- TAB 2: HER GALLERY -->
-          <div id="adminTab-gallery" class="admin-tab-panel hidden space-y-4">
-            <div
-              class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3"
-            >
-              <h4
-                class="text-xs font-bold uppercase tracking-wider text-champagne"
+            <div class="space-y-2">
+              <p
+                class="text-[11px] uppercase tracking-wider text-white/45 font-semibold px-1"
               >
-                Add Photo of Baby to Gallery
-              </h4>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  id="galCapMy"
-                  type="text"
-                  placeholder="Caption (Burmese)"
-                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"
-                />
-                <input
-                  id="galCapEn"
-                  type="text"
-                  placeholder="Caption (English)"
-                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"
-                />
-              </div>
-              <div>
-                <label class="block text-[11px] text-white/60 mb-1"
-                  >Choose Photo of Her</label
-                >
-                <input
-                  id="galPhotoFile"
-                  type="file"
-                  accept="image/*"
-                  class="w-full text-xs text-white/70 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-rosegold/25 file:text-champagne"
-                />
-              </div>
-              <button
-                id="saveGalleryItemBtn"
-                type="button"
-                class="btn-glow rounded-full px-5 py-2 text-xs font-bold cursor-pointer"
-              >
-                🚀 Upload Photo to GitHub
-              </button>
+                Existing Starry Memories
+              </p>
+              <div id="adminConstList" class="space-y-2"></div>
             </div>
-            <div id="adminGalleryList" class="space-y-2"></div>
           </div>
 
-          <!-- TAB 3: SCRATCH CARDS -->
+          <!-- ===============================================================
+             TAB 3: SCRATCH CARDS (GOLDEN FOIL FULL CRUD)
+        ================================================================ -->
           <div id="adminTab-scratch" class="admin-tab-panel hidden space-y-4">
             <div
-              class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3"
+              id="scratchFormCard"
+              class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-3 transition-colors"
             >
-              <h4
-                class="text-xs font-bold uppercase tracking-wider text-champagne"
-              >
-                Add / Edit Scratch-Off Card
-              </h4>
+              <div class="flex items-center justify-between gap-2">
+                <h4
+                  id="scratchFormHeading"
+                  class="text-xs font-bold uppercase tracking-wider text-champagne"
+                >
+                  Add Scratch-Off Card
+                </h4>
+                <span
+                  id="scratchEditBadge"
+                  class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blush/20 text-blush border border-blush/40"
+                ></span>
+              </div>
+
               <input type="hidden" id="scratchEditIndex" value="-1" />
+
+              <!-- Live Image Preview Box -->
+              <div
+                id="scratchPreviewWrap"
+                class="hidden flex items-center gap-3 p-2.5 rounded-xl bg-black/40 border border-white/10"
+              >
+                <img
+                  id="scratchPreviewImg"
+                  src=""
+                  alt="Preview"
+                  class="w-16 h-16 rounded-lg object-cover border border-white/15 shrink-0"
+                />
+                <div class="min-w-0 flex-1">
+                  <p
+                    id="scratchPreviewText"
+                    class="text-xs text-white/85 truncate"
+                  >
+                    Scratch card photo preview
+                  </p>
+                  <p class="text-[11px] text-white/50">
+                    Replacing the photo is optional when editing
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input
+                  id="scratchLabelMy"
+                  type="text"
+                  placeholder="Foil Label (Burmese, e.g. ခြစ်ကြည့်ပါ ✨)"
+                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
+                />
+                <input
+                  id="scratchLabelEn"
+                  type="text"
+                  placeholder="Foil Label (English, e.g. Scratch Me ✨)"
+                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
+                />
+              </div>
+
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <textarea
                   id="scratchNoteMy"
                   rows="2"
-                  placeholder="Secret Love Note (Burmese)"
-                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"
+                  placeholder="Hidden Surprise Note (Burmese)"
+                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
                 ></textarea>
                 <textarea
                   id="scratchNoteEn"
                   rows="2"
-                  placeholder="Secret Love Note (English)"
-                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"
+                  placeholder="Hidden Surprise Note (English)"
+                  class="rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
                 ></textarea>
               </div>
+
               <div>
-                <label class="block text-[11px] text-white/60 mb-1"
+                <label
+                  for="scratchPhotoFile"
+                  class="block text-[11px] text-white/65 mb-1"
                   >Optional Photo Underneath Foil</label
                 >
                 <input
                   id="scratchPhotoFile"
                   type="file"
                   accept="image/*"
-                  class="w-full text-xs text-white/70 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-rosegold/25 file:text-champagne"
+                  class="w-full text-xs text-white/70 file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:bg-rosegold/25 file:text-champagne file:font-semibold file:cursor-pointer"
                 />
               </div>
-              <div class="flex gap-2">
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
                 <button
                   id="saveScratchItemBtn"
                   type="button"
-                  class="btn-glow rounded-full px-5 py-2 text-xs font-bold cursor-pointer"
+                  class="btn-glow rounded-full px-5 py-2.5 text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-2"
                 >
-                  🚀 Save Scratch Card to GitHub
+                  <span class="btn-label">🚀 Save &amp; Push to GitHub</span>
                 </button>
                 <button
-                  id="resetScratchFormBtn"
+                  id="cancelScratchFormBtn"
                   type="button"
-                  class="px-4 py-2 rounded-full bg-white/10 text-xs text-white cursor-pointer"
+                  class="min-h-[44px] px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 transition text-xs font-semibold text-white/85 cursor-pointer"
                 >
-                  Cancel Edit
+                  Cancel
                 </button>
               </div>
             </div>
-            <div id="adminScratchList" class="space-y-2"></div>
+
+            <div class="space-y-2">
+              <p
+                class="text-[11px] uppercase tracking-wider text-white/45 font-semibold px-1"
+              >
+                Existing Scratch Cards
+              </p>
+              <div id="adminScratchList" class="space-y-2"></div>
+            </div>
           </div>
 
-          <!-- TAB 4: VOICE NOTE -->
+          <!-- ===============================================================
+             TAB 4: VOICE NOTE (SPINNING VINYL AUDIO MANAGEMENT)
+        ================================================================ -->
           <div id="adminTab-voice" class="admin-tab-panel hidden space-y-4">
             <div
-              class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3"
+              class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-3.5"
             >
-              <h4
-                class="text-xs font-bold uppercase tracking-wider text-champagne"
+              <div class="flex items-center justify-between gap-2">
+                <h4
+                  class="text-xs font-bold uppercase tracking-wider text-champagne"
+                >
+                  Spinning Vinyl Voice Note
+                </h4>
+                <span
+                  id="voiceCurrentBadge"
+                  class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-white/70"
+                >
+                  No audio set
+                </span>
+              </div>
+
+              <!-- Current Audio Preview Player -->
+              <div
+                id="adminVoicePreviewWrap"
+                class="hidden rounded-xl bg-black/45 border border-white/10 p-3 space-y-1.5"
               >
-                Upload Your Birthday Voice Note
-              </h4>
-              <p class="text-xs text-white/65">
-                Select a short audio recording (<code>.mp3</code>,
-                <code>.m4a</code>, <code>.wav</code>, or <code>.ogg</code>). It
-                will be committed to
-                <code>audio/birthday-voice.&lt;ext&gt;</code> and linked in
-                <code>memories.json</code>.
-              </p>
-              <input
-                id="voiceAudioFile"
-                type="file"
-                accept="audio/*,.mp3,.m4a,.wav,.ogg"
-                class="w-full text-xs text-white/70 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-rosegold/25 file:text-champagne"
-              />
-              <button
-                id="uploadVoiceBtn"
-                type="button"
-                class="btn-glow rounded-full px-5 py-2 text-xs font-bold cursor-pointer"
-              >
-                🎙️ Upload Voice Note to GitHub
-              </button>
+                <p class="text-[11px] text-champagne font-semibold">
+                  Current Voice Note Preview
+                </p>
+                <audio
+                  id="adminVoicePreviewAudio"
+                  controls
+                  class="w-full h-9"
+                ></audio>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label
+                    for="voiceTitleMy"
+                    class="block text-[11px] text-white/65 mb-1"
+                    >Track Title (Burmese)</label
+                  >
+                  <input
+                    id="voiceTitleMy"
+                    type="text"
+                    placeholder="ဘေဘီ့အတွက် ကို့မွေးနေ့ဆုတောင်းအသံလေး"
+                    class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="voiceTitleEn"
+                    class="block text-[11px] text-white/65 mb-1"
+                    >Track Title (English)</label
+                  >
+                  <input
+                    id="voiceTitleEn"
+                    type="text"
+                    placeholder="Birthday Wishes in My Voice"
+                    class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="voiceSubMy"
+                    class="block text-[11px] text-white/65 mb-1"
+                    >Subtitle (Burmese)</label
+                  >
+                  <input
+                    id="voiceSubMy"
+                    type="text"
+                    placeholder="နားကြပ်လေးတပ်ပြီး နားထောင်ကြည့်နော် ဘေဘီ 💖"
+                    class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="voiceSubEn"
+                    class="block text-[11px] text-white/65 mb-1"
+                    >Subtitle (English)</label
+                  >
+                  <input
+                    id="voiceSubEn"
+                    type="text"
+                    placeholder="Put on earphones and press play, Baby 💖"
+                    class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-xs text-white focus:border-champagne outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="voiceAudioFile"
+                  class="block text-[11px] text-white/65 mb-1"
+                >
+                  Upload New Voice Note (<code>.mp3</code>, <code>.m4a</code>,
+                  <code>.wav</code>, <code>.ogg</code>)
+                </label>
+                <input
+                  id="voiceAudioFile"
+                  type="file"
+                  accept="audio/*,.mp3,.m4a,.wav,.ogg"
+                  class="w-full text-xs text-white/70 file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:bg-rosegold/25 file:text-champagne file:font-semibold file:cursor-pointer"
+                />
+                <p
+                  id="voiceFileMeta"
+                  class="hidden text-[11px] text-champagne mt-1.5"
+                ></p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  id="uploadVoiceBtn"
+                  type="button"
+                  class="btn-glow rounded-full px-5 py-2.5 text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                  <span class="btn-label">🎙️ Save &amp; Push to GitHub</span>
+                </button>
+                <button
+                  id="cancelVoiceFormBtn"
+                  type="button"
+                  class="min-h-[44px] px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 transition text-xs font-semibold text-white/85 cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  id="removeVoiceBtn"
+                  type="button"
+                  class="min-h-[44px] px-4 py-2 rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 active:scale-95 transition text-xs font-semibold text-rose-200 cursor-pointer ml-auto"
+                >
+                  🗑️ Remove Voice Note
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -2431,7 +2751,15 @@
       ==================================================================== */
         const DEFAULT_DATA = {
           voiceNote: {
-            url: "./audio/birthday-voice.mp3",
+            url: "./assets/birthday-voice.mp3",
+            title: {
+              my: "ဘေဘီ့အတွက် ကို့မွေးနေ့ဆုတောင်းအသံလေး",
+              en: "Birthday Wishes in My Voice",
+            },
+            subtitle: {
+              my: "နားကြပ်လေးတပ်ပြီးဖြစ်ဖြစ် ဖုန်းအသံဖွင့်ပြီးဖြစ်ဖြစ် နားထောင်ကြည့်နော် ဘေဘီ 💖",
+              en: "Put on earphones or turn up your speaker and press play, Baby 💖",
+            },
           },
           constellation: [
             {
@@ -2510,6 +2838,10 @@
               id: "sc-1",
               photo: "",
               emoji: "🍵",
+              label: {
+                my: "လျှို့ဝှက်ကတ် ၁ • ခြစ်ကြည့်ပါ ✨",
+                en: "Secret Card 1 • Scratch Me ✨",
+              },
               note: {
                 my: "ပြန်တွေ့တဲ့နေ့ကျရင် တောင်ကြီးလက်ဖက်ရည်ဆိုင်လေးမှာ အကြာကြီးထိုင်ပြီး အလွမ်းတွေအကုန် ပြန်ပြောကြမယ်နော် ဘေဘီ 💛",
                 en: "The day we reunite, let’s sit at a cozy Taunggyi tea shop for hours and make up for every single day we missed, Baby 💛",
@@ -2519,6 +2851,10 @@
               id: "sc-2",
               photo: "",
               emoji: "🏔️",
+              label: {
+                my: "လျှို့ဝှက်ကတ် ၂ • ခြစ်ကြည့်ပါ ✨",
+                en: "Secret Card 2 • Scratch Me ✨",
+              },
               note: {
                 my: "ကလောလို အေးအေးချမ်းချမ်း ခရီးလေးတွေ ဘေဘီနဲ့အတူ နောက်ထပ်အများကြီး ထပ်သွားဖို့ ကိုအမြဲစိတ်ကူးယဉ်နေတယ် ✨",
                 en: "I keep dreaming about taking many more peaceful trips together with you just like our Kalaw trip ✨",
@@ -2528,6 +2864,10 @@
               id: "sc-3",
               photo: "",
               emoji: "💝",
+              label: {
+                my: "လျှို့ဝှက်ကတ် ၃ • ခြစ်ကြည့်ပါ ✨",
+                en: "Secret Card 3 • Scratch Me ✨",
+              },
               note: {
                 my: "တစ်နှစ်ကျော် ဝေးနေပေမယ့် ကို့အချစ်တွေက တစ်ရက်မှ မလျော့ဘဲ တစ်နေ့ထက်တစ်နေ့ ပိုတိုးလာနေတာ ဘေဘီသိလား 😚💖",
                 en: "Even after over a year apart, my love for you has never faded for a single second—it only grows deeper every day, Baby 😚💖",
@@ -2959,6 +3299,7 @@
           // Refresh dynamic sections in active language
           updateCakeUI(false);
           updateMicBtnLabel();
+          applyVinylText();
           updateVinylPlayLabel();
           renderConstellation();
           renderScratchCards(false);
@@ -2970,12 +3311,17 @@
         langEnBtn.addEventListener("click", () => applyLanguage("en"));
 
         /* ===================================================================
-         6. WEB AUDIO API: GENTLE MUSIC-BOX "HAPPY BIRTHDAY"
+         6. BULLETPROOF WEB AUDIO API ENGINE (NO OVERLAP, NO BACKGROUND PLAY)
       ==================================================================== */
         let audioCtx = null;
+        let isMusicPlaying = false;
         let isMuted = false;
-        let melodyTimer = null;
-        let isPlayingMelody = false;
+        let musicTimer = null;
+        let musicSessionId = 0;
+        let activeNodes = [];
+
+        const audioToggleBtn = document.getElementById("audioToggleBtn");
+        const audioIcon = document.getElementById("audioIcon");
 
         const NOTES = {
           G4: 392.0,
@@ -3015,19 +3361,61 @@
           ["C5", 2.5],
         ];
 
+        function updateAudioToggleUI() {
+          audioIcon.textContent = isMusicPlaying && !isMuted ? "🎵" : "🔇";
+        }
+
         function ensureAudioContext() {
           try {
             if (!audioCtx) {
               const AudioCtx = window.AudioContext || window.webkitAudioContext;
               audioCtx = new AudioCtx();
             }
-            if (audioCtx.state === "suspended") audioCtx.resume();
+            if (audioCtx.state === "suspended") {
+              audioCtx.resume().catch(() => {});
+            }
           } catch (err) {
             console.warn("Web Audio API unavailable:", err);
           }
         }
 
-        function playMusicBoxNote(freq, startTime, duration) {
+        /**
+         * Immediately stops all scheduled oscillators, clears the loop timer,
+         * increments musicSessionId to invalidate stale callbacks, and suspends audioCtx.
+         */
+        function stopMusic() {
+          musicSessionId++;
+          isMusicPlaying = false;
+
+          if (musicTimer !== null) {
+            clearTimeout(musicTimer);
+            musicTimer = null;
+          }
+
+          for (let i = 0; i < activeNodes.length; i++) {
+            const node = activeNodes[i];
+            try {
+              if (typeof node.stop === "function") node.stop(0);
+            } catch (e) {}
+            try {
+              if (typeof node.disconnect === "function") node.disconnect();
+            } catch (e) {}
+          }
+          activeNodes = [];
+
+          if (audioCtx && audioCtx.state === "running") {
+            audioCtx.suspend().catch(() => {});
+          }
+
+          updateAudioToggleUI();
+        }
+
+        function scheduleMusicBoxNote(
+          freq,
+          startTime,
+          duration,
+          trackInActiveList = true,
+        ) {
           if (!audioCtx || isMuted) return;
           const osc = audioCtx.createOscillator();
           const overtone = audioCtx.createOscillator();
@@ -3058,65 +3446,109 @@
           overtoneGain.connect(gain);
           gain.connect(audioCtx.destination);
 
+          if (trackInActiveList) {
+            activeNodes.push(osc, overtone, gain, overtoneGain);
+          }
+
           osc.start(startTime);
           overtone.start(startTime);
           osc.stop(startTime + duration + 0.6);
           overtone.stop(startTime + duration + 0.6);
         }
 
-        function playBirthdayMelody() {
+        /**
+         * Always calls stopMusic() first so rapid toggling NEVER overlaps or echoes.
+         */
+        function startMusic() {
+          stopMusic();
+          isMuted = false;
           ensureAudioContext();
-          if (!audioCtx || isMuted) return;
-          clearTimeout(melodyTimer);
-          isPlayingMelody = true;
+          if (!audioCtx) return;
 
-          const beatSeconds = 0.44;
-          let offset = 0.08;
-          const now = audioCtx.currentTime;
+          isMusicPlaying = true;
+          const sessionId = musicSessionId;
+          updateAudioToggleUI();
 
-          HAPPY_BIRTHDAY_MELODY.forEach(([note, beats]) => {
-            const dur = beats * beatSeconds;
-            playMusicBoxNote(NOTES[note], now + offset, dur);
-            offset += dur;
-          });
+          const scheduleLoop = () => {
+            if (
+              sessionId !== musicSessionId ||
+              !isMusicPlaying ||
+              isMuted ||
+              !audioCtx
+            )
+              return;
 
-          melodyTimer = setTimeout(
-            () => {
-              isPlayingMelody = false;
-              if (!isMuted) playBirthdayMelody();
-            },
-            (offset + 4.5) * 1000,
-          );
-        }
+            // Clear any previously finished nodes before scheduling next pass
+            activeNodes = [];
 
-        function pauseMusicBox() {
-          clearTimeout(melodyTimer);
-          isPlayingMelody = false;
-          if (audioCtx && audioCtx.state === "running") audioCtx.suspend();
+            const beatSeconds = 0.44;
+            let offset = 0.08;
+            const now = audioCtx.currentTime;
+
+            HAPPY_BIRTHDAY_MELODY.forEach(([note, beats]) => {
+              const dur = beats * beatSeconds;
+              scheduleMusicBoxNote(NOTES[note], now + offset, dur, true);
+              offset += dur;
+            });
+
+            musicTimer = setTimeout(
+              () => {
+                if (sessionId !== musicSessionId || !isMusicPlaying || isMuted)
+                  return;
+                scheduleLoop();
+              },
+              (offset + 4.5) * 1000,
+            );
+          };
+
+          scheduleLoop();
         }
 
         function playMagicalChime() {
+          if (isMuted) return;
           ensureAudioContext();
-          if (!audioCtx || isMuted) return;
+          if (!audioCtx) return;
           const now = audioCtx.currentTime;
           [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-            playMusicBoxNote(f, now + idx * 0.065, 0.38);
+            scheduleMusicBoxNote(f, now + idx * 0.065, 0.36, false);
           });
         }
 
-        const audioToggleBtn = document.getElementById("audioToggleBtn");
-        const audioIcon = document.getElementById("audioIcon");
         audioToggleBtn.addEventListener("click", () => {
-          isMuted = !isMuted;
-          if (isMuted) {
-            pauseMusicBox();
-            audioIcon.textContent = "🔇";
+          if (isMusicPlaying) {
+            isMuted = true;
+            stopMusic();
           } else {
-            ensureAudioContext();
-            audioIcon.textContent = "🎵";
-            if (!isPlayingMelody) playBirthdayMelody();
+            startMusic();
           }
         });
+
+        // Immediately kill ALL audio when leaving the page, switching apps, or swiping back (TikTok / Chrome)
+        function stopAllAudioImmediately() {
+          stopMusic();
+          const vn = document.getElementById("voiceNoteAudio");
+          if (vn && !vn.paused) {
+            try {
+              vn.pause();
+            } catch (e) {}
+          }
+          const disc = document.getElementById("vinylDisc");
+          const arm = document.getElementById("vinylTonearm");
+          const eq = document.getElementById("vinylEq");
+          if (disc) disc.classList.remove("playing");
+          if (arm) arm.classList.remove("playing");
+          if (eq) eq.classList.remove("eq-active");
+          if (typeof updateVinylPlayLabel === "function")
+            updateVinylPlayLabel();
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            stopAllAudioImmediately();
+          }
+        });
+        window.addEventListener("pagehide", stopAllAudioImmediately);
+        window.addEventListener("beforeunload", stopAllAudioImmediately);
 
         /* ===================================================================
          7. BACKGROUND STARLIGHT & CONFETTI CANVASES
@@ -3279,7 +3711,7 @@
         const celebrateBtn = document.getElementById("celebrateBtn");
 
         openGiftBtn.addEventListener("click", () => {
-          if (!isMuted) playBirthdayMelody();
+          if (!isMuted) startMusic();
           launchConfetti(
             window.innerWidth / 2,
             window.innerHeight / 2,
@@ -3536,6 +3968,8 @@
         const vinylDisc = document.getElementById("vinylDisc");
         const vinylTonearm = document.getElementById("vinylTonearm");
         const vinylEq = document.getElementById("vinylEq");
+        const vinylTrackTitle = document.getElementById("vinylTrackTitle");
+        const vinylSubtitle = document.getElementById("vinylSubtitle");
         const vinylPlayBtn = document.getElementById("vinylPlayBtn");
         const vinylPlayIcon = document.getElementById("vinylPlayIcon");
         const vinylPlayLabel = document.getElementById("vinylPlayLabel");
@@ -3547,6 +3981,15 @@
         );
 
         let voiceAudioAvailable = true;
+
+        function applyVinylText() {
+          const t = TRANSLATIONS[currentLang];
+          const vn = appData.voiceNote || {};
+          vinylTrackTitle.textContent =
+            (vn.title && vn.title[currentLang]) || t.vinylTrackTitle;
+          vinylSubtitle.textContent =
+            (vn.subtitle && vn.subtitle[currentLang]) || t.vinylTrackSub;
+        }
 
         function formatTimeSec(sec) {
           if (!Number.isFinite(sec) || sec < 0) return "0:00";
@@ -3570,9 +4013,22 @@
         }
 
         function loadVoiceNoteSource() {
+          applyVinylText();
           const url =
-            (appData.voiceNote && appData.voiceNote.url) ||
-            "./audio/birthday-voice.mp3";
+            appData.voiceNote && appData.voiceNote.url
+              ? appData.voiceNote.url.trim()
+              : "";
+          if (!url) {
+            voiceAudioAvailable = false;
+            voiceNoteAudio.removeAttribute("src");
+            voiceNoteAudio.load();
+            vinylDuration.textContent = "0:00";
+            vinylCurrentTime.textContent = "0:00";
+            vinylSeekBar.value = "0";
+            setVinylPlayingVisual(false);
+            vinylFallbackNotice.classList.remove("hidden");
+            return;
+          }
           voiceAudioAvailable = true;
           vinylFallbackNotice.classList.add("hidden");
           voiceNoteAudio.src = `${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`;
@@ -3628,8 +4084,8 @@
             return;
           }
           if (voiceNoteAudio.paused) {
-            // Pause background music-box automatically
-            pauseMusicBox();
+            // Always stop background music-box so they never play together
+            stopMusic();
             try {
               await voiceNoteAudio.play();
               setVinylPlayingVisual(true);
@@ -3963,19 +4419,21 @@
 
             const canvas = wrapper.querySelector("canvas");
             const resetBtn = wrapper.querySelector(".reset-foil-btn");
+            const foilLabel =
+              (item.label && item.label[currentLang]) || t.scratchOverlayText;
 
             requestAnimationFrame(() => {
-              if (!isRevealed) paintGoldFoil(canvas, t.scratchOverlayText);
+              if (!isRevealed) paintGoldFoil(canvas, foilLabel);
               attachScratchBehavior(canvas, cardId);
             });
 
             resetBtn.addEventListener("click", () => {
               revealedScratchIds.delete(cardId);
               canvas.classList.remove("revealed");
-              paintGoldFoil(
-                canvas,
-                TRANSLATIONS[currentLang].scratchOverlayText,
-              );
+              const labelNow =
+                (item.label && item.label[currentLang]) ||
+                TRANSLATIONS[currentLang].scratchOverlayText;
+              paintGoldFoil(canvas, labelNow);
             });
           });
         }
@@ -4068,36 +4526,35 @@
         });
 
         /* ===================================================================
-         14. 24 REASONS SWIPEABLE DECK
+         14. 24 REASONS SWIPEABLE CARD DECK
       ==================================================================== */
+        const reasonCard = document.getElementById("reasonCard");
         const reasonCounter = document.getElementById("reasonCounter");
         const reasonProgress = document.getElementById("reasonProgress");
         const reasonContent = document.getElementById("reasonContent");
         const reasonEmoji = document.getElementById("reasonEmoji");
         const reasonText = document.getElementById("reasonText");
-        const reasonCard = document.getElementById("reasonCard");
         const prevReasonBtn = document.getElementById("prevReasonBtn");
-        const nextReasonBtn = document.getElementById("nextReasonBtn");
         const randomReasonBtn = document.getElementById("randomReasonBtn");
+        const nextReasonBtn = document.getElementById("nextReasonBtn");
 
         function renderReason(index, direction) {
           const total = REASONS_I_LOVE_YOU.length;
-          currentReasonIndex = (index + total) % total;
+          currentReasonIndex = ((index % total) + total) % total;
           const item = REASONS_I_LOVE_YOU[currentReasonIndex];
 
           reasonCounter.textContent = `${formatNumber(currentReasonIndex + 1)} / ${formatNumber(total)}`;
           reasonProgress.style.width = `${((currentReasonIndex + 1) / total) * 100}%`;
+          reasonEmoji.textContent = item.emoji || "✨";
+          reasonText.textContent = item[currentLang] || item.my;
 
-          reasonContent.classList.remove("slide-next", "slide-prev");
-          void reasonContent.offsetWidth;
-
-          reasonEmoji.textContent = item.emoji;
-          reasonText.textContent =
-            currentLang === "my" ? item.my : `“${item.en}”`;
-
-          if (direction === "next") reasonContent.classList.add("slide-next");
-          else if (direction === "prev")
-            reasonContent.classList.add("slide-prev");
+          if (direction) {
+            reasonContent.classList.remove("slide-next", "slide-prev");
+            void reasonContent.offsetWidth;
+            reasonContent.classList.add(
+              direction === "next" ? "slide-next" : "slide-prev",
+            );
+          }
         }
 
         prevReasonBtn.addEventListener("click", () =>
@@ -4108,27 +4565,33 @@
         );
         randomReasonBtn.addEventListener("click", () => {
           let nextIdx = currentReasonIndex;
-          while (nextIdx === currentReasonIndex) {
+          while (
+            nextIdx === currentReasonIndex &&
+            REASONS_I_LOVE_YOU.length > 1
+          ) {
             nextIdx = Math.floor(Math.random() * REASONS_I_LOVE_YOU.length);
           }
           renderReason(nextIdx, "next");
         });
 
-        let touchStartX = 0;
-        let touchStartY = 0;
+        // Touch swipe support for mobile screens
+        let reasonTouchStartX = 0;
+        let reasonTouchStartY = 0;
         reasonCard.addEventListener(
           "touchstart",
           (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-            touchStartY = e.changedTouches[0].screenY;
+            if (!e.changedTouches || !e.changedTouches[0]) return;
+            reasonTouchStartX = e.changedTouches[0].clientX;
+            reasonTouchStartY = e.changedTouches[0].clientY;
           },
           { passive: true },
         );
         reasonCard.addEventListener(
           "touchend",
           (e) => {
-            const dx = e.changedTouches[0].screenX - touchStartX;
-            const dy = e.changedTouches[0].screenY - touchStartY;
+            if (!e.changedTouches || !e.changedTouches[0]) return;
+            const dx = e.changedTouches[0].clientX - reasonTouchStartX;
+            const dy = e.changedTouches[0].clientY - reasonTouchStartY;
             if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
               if (dx < 0) renderReason(currentReasonIndex + 1, "next");
               else renderReason(currentReasonIndex - 1, "prev");
@@ -4151,25 +4614,33 @@
 
         function openLetterModal() {
           openLetterCard.classList.add("opening");
-          letterModal.classList.remove("hidden");
-          letterModal.classList.add("flex");
-          letterModal.setAttribute("aria-hidden", "false");
-          document.body.style.overflow = "hidden";
-          requestAnimationFrame(() => {
-            letterModal.classList.remove("opacity-0");
-            letterModalContent.classList.remove("scale-95");
-            letterModalContent.classList.add("scale-100");
-          });
           playMagicalChime();
+          setTimeout(() => {
+            letterModal.classList.remove("hidden");
+            letterModal.classList.add("flex");
+            letterModal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            requestAnimationFrame(() => {
+              letterModal.classList.remove("opacity-0");
+              letterModalContent.classList.remove("scale-95");
+              letterModalContent.classList.add("scale-100");
+            });
+            launchConfetti(
+              window.innerWidth / 2,
+              window.innerHeight * 0.35,
+              50,
+              10,
+            );
+          }, 160);
         }
 
         function closeLetterModal() {
-          openLetterCard.classList.remove("opening");
           letterModal.classList.add("opacity-0");
           letterModalContent.classList.remove("scale-100");
           letterModalContent.classList.add("scale-95");
           letterModal.setAttribute("aria-hidden", "true");
           document.body.style.overflow = "";
+          openLetterCard.classList.remove("opening");
           setTimeout(() => {
             letterModal.classList.add("hidden");
             letterModal.classList.remove("flex");
@@ -4177,6 +4648,12 @@
         }
 
         openLetterCard.addEventListener("click", openLetterModal);
+        openLetterCard.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLetterModal();
+          }
+        });
         closeLetterBtn.addEventListener("click", closeLetterModal);
         closeLetterBottomBtn.addEventListener("click", closeLetterModal);
         letterModal.addEventListener("click", (e) => {
@@ -4184,31 +4661,29 @@
         });
 
         /* ===================================================================
-         16. FLOATING CELEBRATION BUTTON
+         16. FLOATING CELEBRATION BUTTON & HEARTS
       ==================================================================== */
-        function spawnFloatingHearts() {
-          const hearts = ["💖", "✨", "🩷", "🥂", "🤍"];
-          for (let i = 0; i < 8; i++) {
+        function spawnFloatingHearts(count = 7) {
+          const hearts = ["💖", "💝", "✨", "🌸", "💕"];
+          for (let i = 0; i < count; i++) {
             const el = document.createElement("span");
-            el.className = "floating-heart";
+            el.className = "floating-heart text-xl sm:text-2xl";
             el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-            el.style.right = `${18 + Math.random() * 88}px`;
-            el.style.fontSize = `${18 + Math.random() * 14}px`;
-            el.style.animationDelay = `${i * 0.11}s`;
+            el.style.left = `${15 + Math.random() * 70}vw`;
+            el.style.animationDelay = `${i * 0.08}s`;
             document.body.appendChild(el);
-            setTimeout(() => el.remove(), 3400);
+            setTimeout(() => el.remove(), 3200);
           }
         }
 
         celebrateBtn.addEventListener("click", () => {
-          const rect = celebrateBtn.getBoundingClientRect();
-          launchConfetti(rect.left + rect.width / 2, rect.top, 60, 12);
-          spawnFloatingHearts();
+          launchFireworksShow();
+          spawnFloatingHearts(8);
           playMagicalChime();
         });
 
         /* ===================================================================
-         17. DYNAMIC ./memories.json LOADER
+         17. DYNAMIC DATA LOADER (./memories.json WITH SAFE FALLBACK)
       ==================================================================== */
         async function loadMemoriesJson() {
           try {
@@ -4216,28 +4691,32 @@
               cache: "no-store",
             });
             if (!res.ok) return;
-            const json = await res.json();
-            if (json && typeof json === "object") {
+            const remote = await res.json();
+            if (remote && typeof remote === "object") {
               appData = {
-                voiceNote: json.voiceNote || DEFAULT_DATA.voiceNote,
-                constellation: Array.isArray(json.constellation)
-                  ? json.constellation
+                voiceNote: remote.voiceNote || DEFAULT_DATA.voiceNote,
+                constellation: Array.isArray(remote.constellation)
+                  ? remote.constellation
                   : DEFAULT_DATA.constellation,
-                scratchCards: Array.isArray(json.scratchCards)
-                  ? json.scratchCards
+                scratchCards: Array.isArray(remote.scratchCards)
+                  ? remote.scratchCards
                   : DEFAULT_DATA.scratchCards,
-                gallery: Array.isArray(json.gallery)
-                  ? json.gallery
+                gallery: Array.isArray(remote.gallery)
+                  ? remote.gallery
                   : DEFAULT_DATA.gallery,
               };
             }
           } catch (err) {
-            // Offline or 404 — gracefully keep built-in defaults
+            // Gracefully fall back to DEFAULT_DATA when running locally or before memories.json exists
+            console.info(
+              "Using built-in default memories:",
+              err?.message || err,
+            );
           }
         }
 
         /* ===================================================================
-         18. SECRET GITHUB-POWERED ADMIN MODE (TAP "24" BADGE 5 TIMES)
+         18. SECRET GITHUB-POWERED ADMIN MODE (FULL CRUD FOR ALL 4 TABS)
       ==================================================================== */
         const GH_CONFIG_KEY = "bday24_gh_config";
         const secretAdminTrigger =
@@ -4246,11 +4725,13 @@
         const closeAdminBtn = document.getElementById("closeAdminBtn");
         const adminStatusBanner = document.getElementById("adminStatusBanner");
         const ghConnBadge = document.getElementById("ghConnBadge");
+        const ghConfigDetails = document.getElementById("ghConfigDetails");
 
         const ghOwnerInput = document.getElementById("ghOwner");
         const ghRepoInput = document.getElementById("ghRepo");
         const ghBranchInput = document.getElementById("ghBranch");
         const ghTokenInput = document.getElementById("ghToken");
+        const toggleTokenVisBtn = document.getElementById("toggleTokenVisBtn");
         const saveGhConfigBtn = document.getElementById("saveGhConfigBtn");
         const testGhConnBtn = document.getElementById("testGhConnBtn");
 
@@ -4291,6 +4772,26 @@
           }
         }
 
+        function updateConnBadgeState(state) {
+          if (state === "connected") {
+            ghConnBadge.textContent = "Connected ✓";
+            ghConnBadge.className =
+              "text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
+          } else if (state === "failed") {
+            ghConnBadge.textContent = "Connection Failed ✕";
+            ghConnBadge.className =
+              "text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30";
+          } else if (state === "saved") {
+            ghConnBadge.textContent = "Configured";
+            ghConnBadge.className =
+              "text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-champagne/20 text-champagne border border-champagne/30";
+          } else {
+            ghConnBadge.textContent = "Not Configured";
+            ghConnBadge.className =
+              "text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-white/70 border border-white/10";
+          }
+        }
+
         function setAdminStatus(msg, isError = false) {
           adminStatusBanner.textContent = msg;
           adminStatusBanner.classList.remove(
@@ -4306,12 +4807,47 @@
           );
         }
 
+        // Inline loading spinner helper for primary Save/Push buttons
+        function setButtonLoading(
+          btn,
+          isLoading,
+          loadingText = "Pushing to GitHub...",
+        ) {
+          if (!btn) return;
+          const labelSpan = btn.querySelector(".btn-label");
+          if (isLoading) {
+            btn.disabled = true;
+            btn.classList.add("opacity-75", "pointer-events-none");
+            if (!btn.dataset.origLabel && labelSpan)
+              btn.dataset.origLabel = labelSpan.textContent;
+            if (labelSpan) {
+              labelSpan.innerHTML = `<span class="inline-block w-3.5 h-3.5 border-2 border-[#14091a]/30 border-t-[#14091a] rounded-full animate-spin align-middle mr-1.5"></span>${loadingText}`;
+            }
+          } else {
+            btn.disabled = false;
+            btn.classList.remove("opacity-75", "pointer-events-none");
+            if (labelSpan && btn.dataset.origLabel) {
+              labelSpan.textContent = btn.dataset.origLabel;
+            }
+          }
+        }
+
         function openAdminModal() {
           const cfg = getGhConfig();
           ghOwnerInput.value = cfg.owner;
           ghRepoInput.value = cfg.repo;
           ghBranchInput.value = cfg.branch;
           ghTokenInput.value = cfg.token;
+
+          if (cfg.owner && cfg.token) {
+            updateConnBadgeState("saved");
+            ghConfigDetails.open = false;
+          } else {
+            updateConnBadgeState("none");
+            ghConfigDetails.open = true;
+          }
+
+          populateVoiceAdminForm();
           renderAdminLists();
           adminModal.classList.remove("hidden");
           adminModal.classList.add("flex");
@@ -4320,6 +4856,10 @@
         }
 
         function closeAdminModal() {
+          const previewAudio = document.getElementById(
+            "adminVoicePreviewAudio",
+          );
+          if (previewAudio && !previewAudio.paused) previewAudio.pause();
           adminModal.classList.add("hidden");
           adminModal.classList.remove("flex");
           adminModal.setAttribute("aria-hidden", "true");
@@ -4327,6 +4867,15 @@
         }
 
         closeAdminBtn.addEventListener("click", closeAdminModal);
+        adminModal.addEventListener("click", (e) => {
+          if (e.target === adminModal) closeAdminModal();
+        });
+
+        toggleTokenVisBtn.addEventListener("click", () => {
+          const isPass = ghTokenInput.type === "password";
+          ghTokenInput.type = isPass ? "text" : "password";
+          toggleTokenVisBtn.textContent = isPass ? "🙈" : "👁️";
+        });
 
         saveGhConfigBtn.addEventListener("click", () => {
           const cfg = {
@@ -4336,7 +4885,9 @@
             token: ghTokenInput.value.trim(),
           };
           localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
+          updateConnBadgeState(cfg.owner && cfg.token ? "saved" : "none");
           setAdminStatus("✅ GitHub settings saved locally on this device.");
+          showToast("✅ GitHub settings saved locally");
         });
 
         testGhConnBtn.addEventListener("click", async () => {
@@ -4366,14 +4917,12 @@
               },
             );
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            ghConnBadge.textContent = "Connected ✓";
-            ghConnBadge.className =
-              "text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300";
+            updateConnBadgeState("connected");
+            ghConfigDetails.open = false;
             setAdminStatus("✅ Connected to GitHub repository successfully!");
+            showToast("✅ Connected to GitHub!");
           } catch (err) {
-            ghConnBadge.textContent = "Failed ✕";
-            ghConnBadge.className =
-              "text-[11px] px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300";
+            updateConnBadgeState("failed");
             setAdminStatus(
               `❌ Connection failed (${err.message}). Check username, repo & token permissions.`,
               true,
@@ -4381,16 +4930,16 @@
           }
         });
 
-        // Admin Tab Switching
+        // Segmented 4-Tab Switcher
         document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const tab = btn.getAttribute("data-admin-tab");
             document.querySelectorAll(".admin-tab-btn").forEach((b) => {
               b.className =
-                "admin-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/10 text-white/80 cursor-pointer";
+                "admin-tab-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold text-white/75 hover:text-white hover:bg-white/5 cursor-pointer transition";
             });
             btn.className =
-              "admin-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-champagne text-[#14091a] cursor-pointer";
+              "admin-tab-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-rosegold to-champagne text-[#14091a] shadow cursor-pointer transition";
             document
               .querySelectorAll(".admin-tab-panel")
               .forEach((p) => p.classList.add("hidden"));
@@ -4399,8 +4948,47 @@
           });
         });
 
-        // Offscreen Image Compression (Max 1400px, JPEG 0.85 -> Base64 without prefix)
-        function compressImageToBase64(file, maxDim = 1400, quality = 0.85) {
+        // Live Image Preview helper for file inputs
+        function bindLiveImagePreview(inputId, wrapId, imgId, textId) {
+          const input = document.getElementById(inputId);
+          const wrap = document.getElementById(wrapId);
+          const img = document.getElementById(imgId);
+          const text = document.getElementById(textId);
+          if (!input) return;
+          input.addEventListener("change", () => {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              img.src = String(reader.result);
+              text.textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+              wrap.classList.remove("hidden");
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        bindLiveImagePreview(
+          "galPhotoFile",
+          "galPreviewWrap",
+          "galPreviewImg",
+          "galPreviewText",
+        );
+        bindLiveImagePreview(
+          "constPhotoFile",
+          "constPreviewWrap",
+          "constPreviewImg",
+          "constPreviewText",
+        );
+        bindLiveImagePreview(
+          "scratchPhotoFile",
+          "scratchPreviewWrap",
+          "scratchPreviewImg",
+          "scratchPreviewText",
+        );
+
+        // Client-side Canvas Image Resize & Compression (Max 1200px JPEG)
+        function compressImageToBase64(file, maxDim = 1200, quality = 0.84) {
           return new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.onerror = reject;
@@ -4426,7 +5014,7 @@
                 const dataUrl = canvas.toDataURL("image/jpeg", quality);
                 resolve(dataUrl.split(",")[1]);
               };
-              img.src = reader.result;
+              img.src = String(reader.result);
             };
             reader.readAsDataURL(file);
           });
@@ -4441,12 +5029,12 @@
           });
         }
 
-        // GitHub REST API: Commit any file (checks existing SHA first)
+        // GitHub Contents API: PUT /repos/{owner}/{repo}/contents/{path}
         async function githubPutFile(path, base64Content, commitMessage) {
           const cfg = getGhConfig();
           if (!cfg.owner || !cfg.repo || !cfg.token) {
             throw new Error(
-              "Please save your GitHub Username, Repo, and PAT first.",
+              "Please save your GitHub Username, Repo, and PAT in Settings first.",
             );
           }
           const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`;
@@ -4490,7 +5078,6 @@
           return putRes.json();
         }
 
-        // Save memories.json to repo root (UTF-8 safe Base64)
         async function saveMemoriesJsonToGitHub(commitMsg) {
           const jsonStr = JSON.stringify(appData, null, 2);
           const base64Json = btoa(unescape(encodeURIComponent(jsonStr)));
@@ -4499,34 +5086,301 @@
           renderScratchCards(false);
           renderHerGallery();
           loadVoiceNoteSource();
+          populateVoiceAdminForm();
           renderAdminLists();
+          updateConnBadgeState("connected");
           setAdminStatus(
-            "✅ Saved to GitHub! Live on GitHub Pages in ~30–60 seconds.",
+            "✅ Pushed to GitHub! Live on GitHub Pages in ~30–60 seconds.",
           );
+          showToast("✅ Saved & pushed to GitHub!");
         }
 
+        // Safe 2-tap inline Delete confirmation (never uses browser confirm())
+        function wireSafeDeleteButton(btn, onConfirm) {
+          let armed = false;
+          let resetTimer = null;
+          btn.addEventListener("click", async () => {
+            if (!armed) {
+              armed = true;
+              btn.textContent = "Confirm?";
+              btn.className =
+                "px-3 py-1.5 rounded-lg bg-rose-500 text-[11px] font-bold text-white cursor-pointer transition";
+              resetTimer = setTimeout(() => {
+                armed = false;
+                btn.textContent = "Delete";
+                btn.className =
+                  "px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-[11px] font-semibold text-rose-300 cursor-pointer transition";
+              }, 3000);
+              return;
+            }
+            clearTimeout(resetTimer);
+            armed = false;
+            btn.disabled = true;
+            btn.textContent = "...";
+            await onConfirm();
+          });
+        }
+
+        /* --- Form Reset Helpers (Cancel Buttons) --- */
+        function resetGalleryForm() {
+          document.getElementById("galEditIndex").value = "-1";
+          document.getElementById("galFormHeading").textContent =
+            "Add Photo of Baby";
+          document.getElementById("galEditBadge").classList.add("hidden");
+          document
+            .getElementById("galFormCard")
+            .classList.remove("border-blush/50");
+          document.getElementById("galPreviewWrap").classList.add("hidden");
+          document.getElementById("galPreviewImg").src = "";
+          document.getElementById("galCapMy").value = "";
+          document.getElementById("galCapEn").value = "";
+          document.getElementById("galPhotoFile").value = "";
+          const btn = document.getElementById("saveGalleryItemBtn");
+          btn.dataset.origLabel = "🚀 Save & Push to GitHub";
+          btn.querySelector(".btn-label").textContent =
+            "🚀 Save & Push to GitHub";
+        }
+
+        function resetConstForm() {
+          document.getElementById("constEditIndex").value = "-1";
+          document.getElementById("constFormHeading").textContent =
+            "Add Starry Memory";
+          document.getElementById("constEditBadge").classList.add("hidden");
+          document
+            .getElementById("constFormCard")
+            .classList.remove("border-blush/50");
+          document.getElementById("constPreviewWrap").classList.add("hidden");
+          document.getElementById("constPreviewImg").src = "";
+          [
+            "constTitleMy",
+            "constTitleEn",
+            "constDateMy",
+            "constDateEn",
+            "constStoryMy",
+            "constStoryEn",
+          ].forEach((id) => {
+            document.getElementById(id).value = "";
+          });
+          document.getElementById("constX").value = "50";
+          document.getElementById("constY").value = "50";
+          document.getElementById("constEmoji").value = "✨";
+          document.getElementById("constPhotoFile").value = "";
+          const btn = document.getElementById("saveConstItemBtn");
+          btn.dataset.origLabel = "🚀 Save & Push to GitHub";
+          btn.querySelector(".btn-label").textContent =
+            "🚀 Save & Push to GitHub";
+        }
+
+        function resetScratchForm() {
+          document.getElementById("scratchEditIndex").value = "-1";
+          document.getElementById("scratchFormHeading").textContent =
+            "Add Scratch-Off Card";
+          document.getElementById("scratchEditBadge").classList.add("hidden");
+          document
+            .getElementById("scratchFormCard")
+            .classList.remove("border-blush/50");
+          document.getElementById("scratchPreviewWrap").classList.add("hidden");
+          document.getElementById("scratchPreviewImg").src = "";
+          document.getElementById("scratchLabelMy").value = "";
+          document.getElementById("scratchLabelEn").value = "";
+          document.getElementById("scratchNoteMy").value = "";
+          document.getElementById("scratchNoteEn").value = "";
+          document.getElementById("scratchPhotoFile").value = "";
+          const btn = document.getElementById("saveScratchItemBtn");
+          btn.dataset.origLabel = "🚀 Save & Push to GitHub";
+          btn.querySelector(".btn-label").textContent =
+            "🚀 Save & Push to GitHub";
+        }
+
+        function populateVoiceAdminForm() {
+          const vn = appData.voiceNote || {};
+          const url = vn.url || "";
+          document.getElementById("voiceTitleMy").value =
+            vn.title?.my || TRANSLATIONS.my.vinylTrackTitle;
+          document.getElementById("voiceTitleEn").value =
+            vn.title?.en || TRANSLATIONS.en.vinylTrackTitle;
+          document.getElementById("voiceSubMy").value =
+            vn.subtitle?.my || TRANSLATIONS.my.vinylTrackSub;
+          document.getElementById("voiceSubEn").value =
+            vn.subtitle?.en || TRANSLATIONS.en.vinylTrackSub;
+          document.getElementById("voiceAudioFile").value = "";
+          document.getElementById("voiceFileMeta").classList.add("hidden");
+
+          const badge = document.getElementById("voiceCurrentBadge");
+          const previewWrap = document.getElementById("adminVoicePreviewWrap");
+          const previewAudio = document.getElementById(
+            "adminVoicePreviewAudio",
+          );
+
+          if (url) {
+            badge.textContent = "Audio Linked ✓";
+            badge.className =
+              "text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300";
+            previewAudio.src = `${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`;
+            previewWrap.classList.remove("hidden");
+          } else {
+            badge.textContent = "No audio set";
+            badge.className =
+              "text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-white/65";
+            previewAudio.removeAttribute("src");
+            previewWrap.classList.add("hidden");
+          }
+        }
+
+        document
+          .getElementById("cancelGalleryFormBtn")
+          .addEventListener("click", () => {
+            resetGalleryForm();
+            setAdminStatus("Cancelled gallery edit.");
+          });
+        document
+          .getElementById("cancelConstFormBtn")
+          .addEventListener("click", () => {
+            resetConstForm();
+            setAdminStatus("Cancelled starry memory edit.");
+          });
+        document
+          .getElementById("cancelScratchFormBtn")
+          .addEventListener("click", () => {
+            resetScratchForm();
+            setAdminStatus("Cancelled scratch card edit.");
+          });
+        document
+          .getElementById("cancelVoiceFormBtn")
+          .addEventListener("click", () => {
+            populateVoiceAdminForm();
+            setAdminStatus("Cleared pending voice note changes.");
+          });
+
+        document
+          .getElementById("voiceAudioFile")
+          .addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            const meta = document.getElementById("voiceFileMeta");
+            if (file) {
+              meta.textContent = `Selected: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+              meta.classList.remove("hidden");
+            } else {
+              meta.classList.add("hidden");
+            }
+          });
+
+        /* --- Render All 3 Item Lists with Thumbnail, MY/EN Summary, Edit & Delete --- */
         function renderAdminLists() {
-          // 1. Constellation List
+          // 1. Her Gallery List
+          const galList = document.getElementById("adminGalleryList");
+          galList.innerHTML = "";
+          (appData.gallery || []).forEach((item, idx) => {
+            const row = document.createElement("div");
+            row.className =
+              "flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] border border-white/10 p-2.5";
+            row.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="w-12 h-12 rounded-lg overflow-hidden bg-gradient-to-br from-[#351742] to-[#f4a29e] flex items-center justify-center shrink-0 border border-white/15">
+                ${item.photo ? `<img src="${item.photo}" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'" />` : '<span class="text-lg">📸</span>'}
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-white truncate">${item.caption?.my || `Photo #${idx + 1}`}</p>
+                <p class="text-[11px] text-white/55 truncate">${item.caption?.en || "No English caption"}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" class="edit-gal-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-champagne cursor-pointer transition">Edit</button>
+              <button type="button" class="del-gal-btn px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-[11px] font-semibold text-rose-300 cursor-pointer transition">Delete</button>
+            </div>
+          `;
+
+            row.querySelector(".edit-gal-btn").addEventListener("click", () => {
+              document.getElementById("galEditIndex").value = String(idx);
+              document.getElementById("galFormHeading").textContent =
+                "Edit Gallery Photo";
+              const badge = document.getElementById("galEditBadge");
+              badge.textContent = `Editing #${idx + 1}`;
+              badge.classList.remove("hidden");
+              document
+                .getElementById("galFormCard")
+                .classList.add("border-blush/50");
+              document.getElementById("galCapMy").value =
+                item.caption?.my || "";
+              document.getElementById("galCapEn").value =
+                item.caption?.en || "";
+              document.getElementById("galPhotoFile").value = "";
+
+              if (item.photo) {
+                document.getElementById("galPreviewImg").src = item.photo;
+                document.getElementById("galPreviewText").textContent =
+                  item.photo;
+                document
+                  .getElementById("galPreviewWrap")
+                  .classList.remove("hidden");
+              } else {
+                document
+                  .getElementById("galPreviewWrap")
+                  .classList.add("hidden");
+              }
+
+              const btn = document.getElementById("saveGalleryItemBtn");
+              btn.dataset.origLabel = "✨ Update & Push to GitHub";
+              btn.querySelector(".btn-label").textContent =
+                "✨ Update & Push to GitHub";
+              document
+                .getElementById("galFormCard")
+                .scrollIntoView({ behavior: "smooth", block: "nearest" });
+            });
+
+            wireSafeDeleteButton(
+              row.querySelector(".del-gal-btn"),
+              async () => {
+                try {
+                  setAdminStatus("Deleting gallery photo from GitHub...");
+                  appData.gallery.splice(idx, 1);
+                  resetGalleryForm();
+                  await saveMemoriesJsonToGitHub("Delete gallery photo");
+                } catch (err) {
+                  setAdminStatus(`❌ ${err.message}`, true);
+                  renderAdminLists();
+                }
+              },
+            );
+
+            galList.appendChild(row);
+          });
+
+          // 2. Starry Memories List
           const constList = document.getElementById("adminConstList");
           constList.innerHTML = "";
           (appData.constellation || []).forEach((item, idx) => {
             const row = document.createElement("div");
             row.className =
-              "flex items-center justify-between gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-2.5";
+              "flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] border border-white/10 p-2.5";
             row.innerHTML = `
-            <div class="min-w-0">
-              <p class="text-xs font-semibold text-white truncate">${item.emoji || "✨"} ${item.title?.my || item.title?.en || "Memory"}</p>
-              <p class="text-[11px] text-white/50 truncate">Pos: (${item.x}%, ${item.y}%) ${item.photo ? "• 📷 Photo linked" : ""}</p>
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="w-12 h-12 rounded-lg overflow-hidden bg-gradient-to-br from-[#1f1638] to-[#7c3462] flex items-center justify-center shrink-0 border border-white/15">
+                ${item.photo ? `<img src="${item.photo}" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'" />` : `<span class="text-xl">${item.emoji || "🌌"}</span>`}
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-white truncate">${item.emoji || "✨"} ${item.title?.my || "Memory"}</p>
+                <p class="text-[11px] text-white/55 truncate">${item.title?.en || ""} • (${item.x}%, ${item.y}%)</p>
+              </div>
             </div>
-            <div class="flex gap-1.5 shrink-0">
-              <button type="button" class="edit-const-btn px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-champagne cursor-pointer">Edit</button>
-              <button type="button" class="del-const-btn px-2.5 py-1 rounded-lg bg-rose-500/20 text-[11px] text-rose-300 cursor-pointer">Delete</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" class="edit-const-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-champagne cursor-pointer transition">Edit</button>
+              <button type="button" class="del-const-btn px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-[11px] font-semibold text-rose-300 cursor-pointer transition">Delete</button>
             </div>
           `;
+
             row
               .querySelector(".edit-const-btn")
               .addEventListener("click", () => {
                 document.getElementById("constEditIndex").value = String(idx);
+                document.getElementById("constFormHeading").textContent =
+                  "Edit Starry Memory";
+                const badge = document.getElementById("constEditBadge");
+                badge.textContent = `Editing #${idx + 1}`;
+                badge.classList.remove("hidden");
+                document
+                  .getElementById("constFormCard")
+                  .classList.add("border-blush/50");
                 document.getElementById("constTitleMy").value =
                   item.title?.my || "";
                 document.getElementById("constTitleEn").value =
@@ -4543,50 +5397,46 @@
                 document.getElementById("constY").value = String(item.y || 50);
                 document.getElementById("constEmoji").value =
                   item.emoji || "✨";
-                setAdminStatus(
-                  `Editing "${item.title?.en || item.title?.my}" — click Save Memory to update.`,
-                );
-              });
-            row
-              .querySelector(".del-const-btn")
-              .addEventListener("click", async () => {
-                try {
-                  setAdminStatus("Deleting memory from GitHub...");
-                  appData.constellation.splice(idx, 1);
-                  await saveMemoriesJsonToGitHub("Delete constellation memory");
-                } catch (err) {
-                  setAdminStatus(`❌ ${err.message}`, true);
-                }
-              });
-            constList.appendChild(row);
-          });
+                document.getElementById("constPhotoFile").value = "";
 
-          // 2. Gallery List
-          const galList = document.getElementById("adminGalleryList");
-          galList.innerHTML = "";
-          (appData.gallery || []).forEach((item, idx) => {
-            const row = document.createElement("div");
-            row.className =
-              "flex items-center justify-between gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-2.5";
-            row.innerHTML = `
-            <div class="min-w-0">
-              <p class="text-xs font-semibold text-white truncate">${item.caption?.my || item.caption?.en || `Photo ${idx + 1}`}</p>
-              <p class="text-[11px] text-white/50 truncate">${item.photo || "Placeholder"}</p>
-            </div>
-            <button type="button" class="del-gal-btn px-2.5 py-1 rounded-lg bg-rose-500/20 text-[11px] text-rose-300 cursor-pointer shrink-0">Delete</button>
-          `;
-            row
-              .querySelector(".del-gal-btn")
-              .addEventListener("click", async () => {
+                if (item.photo) {
+                  document.getElementById("constPreviewImg").src = item.photo;
+                  document.getElementById("constPreviewText").textContent =
+                    item.photo;
+                  document
+                    .getElementById("constPreviewWrap")
+                    .classList.remove("hidden");
+                } else {
+                  document
+                    .getElementById("constPreviewWrap")
+                    .classList.add("hidden");
+                }
+
+                const btn = document.getElementById("saveConstItemBtn");
+                btn.dataset.origLabel = "✨ Update & Push to GitHub";
+                btn.querySelector(".btn-label").textContent =
+                  "✨ Update & Push to GitHub";
+                document
+                  .getElementById("constFormCard")
+                  .scrollIntoView({ behavior: "smooth", block: "nearest" });
+              });
+
+            wireSafeDeleteButton(
+              row.querySelector(".del-const-btn"),
+              async () => {
                 try {
-                  setAdminStatus("Removing photo from gallery...");
-                  appData.gallery.splice(idx, 1);
-                  await saveMemoriesJsonToGitHub("Delete gallery photo");
+                  setAdminStatus("Deleting starry memory from GitHub...");
+                  appData.constellation.splice(idx, 1);
+                  resetConstForm();
+                  await saveMemoriesJsonToGitHub("Delete starry memory");
                 } catch (err) {
                   setAdminStatus(`❌ ${err.message}`, true);
+                  renderAdminLists();
                 }
-              });
-            galList.appendChild(row);
+              },
+            );
+
+            constList.appendChild(row);
           });
 
           // 3. Scratch Cards List
@@ -4595,61 +5445,164 @@
           (appData.scratchCards || []).forEach((item, idx) => {
             const row = document.createElement("div");
             row.className =
-              "flex items-center justify-between gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-2.5";
+              "flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] border border-white/10 p-2.5";
             row.innerHTML = `
-            <div class="min-w-0">
-              <p class="text-xs font-semibold text-white truncate">${item.emoji || "✨"} ${item.note?.my || item.note?.en || "Scratch Card"}</p>
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="w-12 h-12 rounded-lg overflow-hidden bg-gradient-to-br from-[#c89b3c] to-[#f4a29e] flex items-center justify-center shrink-0 border border-white/15">
+                ${item.photo ? `<img src="${item.photo}" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'" />` : `<span class="text-xl">${item.emoji || "✨"}</span>`}
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-white truncate">${item.note?.my || "Scratch Card"}</p>
+                <p class="text-[11px] text-white/55 truncate">${item.note?.en || ""}</p>
+              </div>
             </div>
-            <div class="flex gap-1.5 shrink-0">
-              <button type="button" class="edit-sc-btn px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-champagne cursor-pointer">Edit</button>
-              <button type="button" class="del-sc-btn px-2.5 py-1 rounded-lg bg-rose-500/20 text-[11px] text-rose-300 cursor-pointer">Delete</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" class="edit-sc-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-champagne cursor-pointer transition">Edit</button>
+              <button type="button" class="del-sc-btn px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-[11px] font-semibold text-rose-300 cursor-pointer transition">Delete</button>
             </div>
           `;
+
             row.querySelector(".edit-sc-btn").addEventListener("click", () => {
               document.getElementById("scratchEditIndex").value = String(idx);
+              document.getElementById("scratchFormHeading").textContent =
+                "Edit Scratch-Off Card";
+              const badge = document.getElementById("scratchEditBadge");
+              badge.textContent = `Editing #${idx + 1}`;
+              badge.classList.remove("hidden");
+              document
+                .getElementById("scratchFormCard")
+                .classList.add("border-blush/50");
+              document.getElementById("scratchLabelMy").value =
+                item.label?.my || "";
+              document.getElementById("scratchLabelEn").value =
+                item.label?.en || "";
               document.getElementById("scratchNoteMy").value =
                 item.note?.my || "";
               document.getElementById("scratchNoteEn").value =
                 item.note?.en || "";
-              setAdminStatus(`Editing Scratch Card #${idx + 1}.`);
+              document.getElementById("scratchPhotoFile").value = "";
+
+              if (item.photo) {
+                document.getElementById("scratchPreviewImg").src = item.photo;
+                document.getElementById("scratchPreviewText").textContent =
+                  item.photo;
+                document
+                  .getElementById("scratchPreviewWrap")
+                  .classList.remove("hidden");
+              } else {
+                document
+                  .getElementById("scratchPreviewWrap")
+                  .classList.add("hidden");
+              }
+
+              const btn = document.getElementById("saveScratchItemBtn");
+              btn.dataset.origLabel = "✨ Update & Push to GitHub";
+              btn.querySelector(".btn-label").textContent =
+                "✨ Update & Push to GitHub";
+              document
+                .getElementById("scratchFormCard")
+                .scrollIntoView({ behavior: "smooth", block: "nearest" });
             });
-            row
-              .querySelector(".del-sc-btn")
-              .addEventListener("click", async () => {
-                try {
-                  setAdminStatus("Deleting scratch card...");
-                  appData.scratchCards.splice(idx, 1);
-                  await saveMemoriesJsonToGitHub("Delete scratch card");
-                } catch (err) {
-                  setAdminStatus(`❌ ${err.message}`, true);
-                }
-              });
+
+            wireSafeDeleteButton(row.querySelector(".del-sc-btn"), async () => {
+              try {
+                setAdminStatus("Deleting scratch card from GitHub...");
+                appData.scratchCards.splice(idx, 1);
+                resetScratchForm();
+                await saveMemoriesJsonToGitHub("Delete scratch card");
+              } catch (err) {
+                setAdminStatus(`❌ ${err.message}`, true);
+                renderAdminLists();
+              }
+            });
+
             scList.appendChild(row);
           });
         }
 
-        // Save Constellation Memory
-        function resetConstForm() {
-          document.getElementById("constEditIndex").value = "-1";
-          [
-            "constTitleMy",
-            "constTitleEn",
-            "constDateMy",
-            "constDateEn",
-            "constStoryMy",
-            "constStoryEn",
-          ].forEach((id) => {
-            document.getElementById(id).value = "";
-          });
-          document.getElementById("constPhotoFile").value = "";
-        }
-        document
-          .getElementById("resetConstFormBtn")
-          .addEventListener("click", resetConstForm);
+        /* --- Save / Update Handlers for All 4 Tabs --- */
 
+        // 1. Save / Update Gallery Photo
+        document
+          .getElementById("saveGalleryItemBtn")
+          .addEventListener("click", async () => {
+            const btn = document.getElementById("saveGalleryItemBtn");
+            try {
+              const editIdx = Number(
+                document.getElementById("galEditIndex").value,
+              );
+              const fileInput = document.getElementById("galPhotoFile");
+              let photoPath =
+                editIdx >= 0 && appData.gallery[editIdx]
+                  ? appData.gallery[editIdx].photo
+                  : "";
+
+              if (editIdx < 0 && (!fileInput.files || !fileInput.files[0])) {
+                setAdminStatus(
+                  "⚠️ Please choose a photo of Baby to upload.",
+                  true,
+                );
+                return;
+              }
+
+              setButtonLoading(btn, true);
+              if (fileInput.files && fileInput.files[0]) {
+                setAdminStatus("Compressing & uploading photo to assets/...");
+                const b64 = await compressImageToBase64(
+                  fileInput.files[0],
+                  1200,
+                  0.84,
+                );
+                const filename = `assets/gallery-${Date.now()}.jpg`;
+                await githubPutFile(
+                  filename,
+                  b64,
+                  `Upload gallery photo ${filename}`,
+                );
+                photoPath = `./${filename}`;
+              }
+
+              const newItem = {
+                id:
+                  editIdx >= 0
+                    ? appData.gallery[editIdx].id
+                    : `gal-${Date.now()}`,
+                photo: photoPath,
+                gradient:
+                  (editIdx >= 0 && appData.gallery[editIdx]?.gradient) ||
+                  "from-[#351742] via-[#7c3462] to-[#f4a29e]",
+                caption: {
+                  my:
+                    document.getElementById("galCapMy").value.trim() ||
+                    "ကို့ရဲ့ ဘေဘီလေး 💝",
+                  en:
+                    document.getElementById("galCapEn").value.trim() ||
+                    "My dearest Baby 💝",
+                },
+              };
+
+              if (editIdx >= 0) appData.gallery[editIdx] = newItem;
+              else appData.gallery.unshift(newItem);
+
+              setAdminStatus("Updating memories.json on GitHub...");
+              await saveMemoriesJsonToGitHub(
+                editIdx >= 0
+                  ? "Update gallery photo"
+                  : "Add photo to Her Gallery",
+              );
+              resetGalleryForm();
+            } catch (err) {
+              setAdminStatus(`❌ ${err.message}`, true);
+            } finally {
+              setButtonLoading(btn, false);
+            }
+          });
+
+        // 2. Save / Update Starry Memory
         document
           .getElementById("saveConstItemBtn")
           .addEventListener("click", async () => {
+            const btn = document.getElementById("saveConstItemBtn");
             try {
               const editIdx = Number(
                 document.getElementById("constEditIndex").value,
@@ -4660,14 +5613,21 @@
                   ? appData.constellation[editIdx].photo
                   : "";
 
+              setButtonLoading(btn, true);
               if (fileInput.files && fileInput.files[0]) {
-                setAdminStatus("Compressing & uploading photo to GitHub...");
-                const b64 = await compressImageToBase64(fileInput.files[0]);
-                const filename = `images/memory-${Date.now()}.jpg`;
+                setAdminStatus(
+                  "Compressing & uploading memory photo to assets/...",
+                );
+                const b64 = await compressImageToBase64(
+                  fileInput.files[0],
+                  1200,
+                  0.84,
+                );
+                const filename = `assets/memory-${Date.now()}.jpg`;
                 await githubPutFile(
                   filename,
                   b64,
-                  `Upload constellation photo ${filename}`,
+                  `Upload starry memory photo ${filename}`,
                 );
                 photoPath = `./${filename}`;
               }
@@ -4712,70 +5672,22 @@
               else appData.constellation.push(newItem);
 
               setAdminStatus("Saving memories.json to GitHub...");
-              await saveMemoriesJsonToGitHub("Update constellation memories");
+              await saveMemoriesJsonToGitHub(
+                editIdx >= 0 ? "Update starry memory" : "Add starry memory",
+              );
               resetConstForm();
             } catch (err) {
               setAdminStatus(`❌ ${err.message}`, true);
+            } finally {
+              setButtonLoading(btn, false);
             }
           });
 
-        // Save Gallery Photo
-        document
-          .getElementById("saveGalleryItemBtn")
-          .addEventListener("click", async () => {
-            try {
-              const fileInput = document.getElementById("galPhotoFile");
-              if (!fileInput.files || !fileInput.files[0]) {
-                setAdminStatus("⚠️ Please select a photo file first.", true);
-                return;
-              }
-              setAdminStatus("Compressing & uploading photo to GitHub...");
-              const b64 = await compressImageToBase64(fileInput.files[0]);
-              const filename = `images/baby-${Date.now()}.jpg`;
-              await githubPutFile(
-                filename,
-                b64,
-                `Upload gallery photo ${filename}`,
-              );
-
-              appData.gallery.unshift({
-                id: `gal-${Date.now()}`,
-                photo: `./${filename}`,
-                gradient: "from-[#351742] via-[#7c3462] to-[#f4a29e]",
-                caption: {
-                  my:
-                    document.getElementById("galCapMy").value.trim() ||
-                    "ကို့ရဲ့ ဘေဘီလေး 💝",
-                  en:
-                    document.getElementById("galCapEn").value.trim() ||
-                    "My dearest Baby 💝",
-                },
-              });
-
-              setAdminStatus("Updating memories.json on GitHub...");
-              await saveMemoriesJsonToGitHub("Add photo to Her Gallery");
-              document.getElementById("galCapMy").value = "";
-              document.getElementById("galCapEn").value = "";
-              fileInput.value = "";
-            } catch (err) {
-              setAdminStatus(`❌ ${err.message}`, true);
-            }
-          });
-
-        // Save Scratch Card
-        function resetScratchForm() {
-          document.getElementById("scratchEditIndex").value = "-1";
-          document.getElementById("scratchNoteMy").value = "";
-          document.getElementById("scratchNoteEn").value = "";
-          document.getElementById("scratchPhotoFile").value = "";
-        }
-        document
-          .getElementById("resetScratchFormBtn")
-          .addEventListener("click", resetScratchForm);
-
+        // 3. Save / Update Scratch Card
         document
           .getElementById("saveScratchItemBtn")
           .addEventListener("click", async () => {
+            const btn = document.getElementById("saveScratchItemBtn");
             try {
               const editIdx = Number(
                 document.getElementById("scratchEditIndex").value,
@@ -4786,10 +5698,17 @@
                   ? appData.scratchCards[editIdx].photo
                   : "";
 
+              setButtonLoading(btn, true);
               if (fileInput.files && fileInput.files[0]) {
-                setAdminStatus("Compressing & uploading scratch photo...");
-                const b64 = await compressImageToBase64(fileInput.files[0]);
-                const filename = `images/scratch-${Date.now()}.jpg`;
+                setAdminStatus(
+                  "Compressing & uploading scratch photo to assets/...",
+                );
+                const b64 = await compressImageToBase64(
+                  fileInput.files[0],
+                  1200,
+                  0.84,
+                );
+                const filename = `assets/scratch-${Date.now()}.jpg`;
                 await githubPutFile(
                   filename,
                   b64,
@@ -4804,7 +5723,17 @@
                     ? appData.scratchCards[editIdx].id
                     : `sc-${Date.now()}`,
                 photo: photoPath,
-                emoji: "💝",
+                emoji:
+                  (editIdx >= 0 && appData.scratchCards[editIdx]?.emoji) ||
+                  "💝",
+                label: {
+                  my:
+                    document.getElementById("scratchLabelMy").value.trim() ||
+                    "ခြစ်ကြည့်ပါ ✨",
+                  en:
+                    document.getElementById("scratchLabelEn").value.trim() ||
+                    "Scratch Me ✨",
+                },
                 note: {
                   my: document.getElementById("scratchNoteMy").value.trim(),
                   en: document.getElementById("scratchNoteEn").value.trim(),
@@ -4815,43 +5744,91 @@
               else appData.scratchCards.push(newItem);
 
               setAdminStatus("Saving memories.json to GitHub...");
-              await saveMemoriesJsonToGitHub("Update scratch cards");
+              await saveMemoriesJsonToGitHub(
+                editIdx >= 0 ? "Update scratch card" : "Add scratch card",
+              );
               resetScratchForm();
             } catch (err) {
               setAdminStatus(`❌ ${err.message}`, true);
+            } finally {
+              setButtonLoading(btn, false);
             }
           });
 
-        // Upload Voice Note Audio
+        // 4. Save / Upload Voice Note
         document
           .getElementById("uploadVoiceBtn")
           .addEventListener("click", async () => {
+            const btn = document.getElementById("uploadVoiceBtn");
             try {
               const fileInput = document.getElementById("voiceAudioFile");
-              if (!fileInput.files || !fileInput.files[0]) {
-                setAdminStatus("⚠️ Please select an audio file first.", true);
-                return;
+              let voiceUrl = (appData.voiceNote && appData.voiceNote.url) || "";
+
+              setButtonLoading(btn, true);
+              if (fileInput.files && fileInput.files[0]) {
+                const file = fileInput.files[0];
+                const ext = (file.name.split(".").pop() || "mp3").toLowerCase();
+                const path = `assets/birthday-voice.${ext}`;
+                setAdminStatus(`Uploading voice note to ${path}...`);
+                const b64 = await fileToBase64(file);
+                await githubPutFile(
+                  path,
+                  b64,
+                  `Upload birthday voice note (${path})`,
+                );
+                voiceUrl = `./${path}`;
               }
-              const file = fileInput.files[0];
-              const ext = (file.name.split(".").pop() || "mp3").toLowerCase();
-              const path = `audio/birthday-voice.${ext}`;
 
-              setAdminStatus("Uploading voice note to GitHub...");
-              const b64 = await fileToBase64(file);
-              await githubPutFile(
-                path,
-                b64,
-                `Upload birthday voice note (${path})`,
-              );
+              appData.voiceNote = {
+                url: voiceUrl,
+                title: {
+                  my:
+                    document.getElementById("voiceTitleMy").value.trim() ||
+                    TRANSLATIONS.my.vinylTrackTitle,
+                  en:
+                    document.getElementById("voiceTitleEn").value.trim() ||
+                    TRANSLATIONS.en.vinylTrackTitle,
+                },
+                subtitle: {
+                  my:
+                    document.getElementById("voiceSubMy").value.trim() ||
+                    TRANSLATIONS.my.vinylTrackSub,
+                  en:
+                    document.getElementById("voiceSubEn").value.trim() ||
+                    TRANSLATIONS.en.vinylTrackSub,
+                },
+              };
 
-              appData.voiceNote = { url: `./${path}` };
               setAdminStatus("Updating memories.json on GitHub...");
-              await saveMemoriesJsonToGitHub("Update voice note link");
-              fileInput.value = "";
+              await saveMemoriesJsonToGitHub(
+                "Update Spinning Vinyl voice note",
+              );
+            } catch (err) {
+              setAdminStatus(`❌ ${err.message}`, true);
+            } finally {
+              setButtonLoading(btn, false);
+            }
+          });
+
+        // Remove Voice Note
+        wireSafeDeleteButton(
+          document.getElementById("removeVoiceBtn"),
+          async () => {
+            try {
+              setAdminStatus("Removing voice note link...");
+              appData.voiceNote = {
+                url: "",
+                title: appData.voiceNote?.title || DEFAULT_DATA.voiceNote.title,
+                subtitle:
+                  appData.voiceNote?.subtitle ||
+                  DEFAULT_DATA.voiceNote.subtitle,
+              };
+              await saveMemoriesJsonToGitHub("Remove voice note link");
             } catch (err) {
               setAdminStatus(`❌ ${err.message}`, true);
             }
-          });
+          },
+        );
 
         /* ===================================================================
          19. INITIALIZATION & RESIZE HANDLERS
