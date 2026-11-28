@@ -1,0 +1,2765 @@
+<!doctype html>
+<html lang="my" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0a14" />
+    <title>Happy 24th Birthday ဘေဘီလေး ✨ | 29 . 11 . 2026</title>
+
+    <!-- Google Fonts: Noto Sans Myanmar (Crisp Myanmar Unicode), Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: [
+                '"Playfair Display"',
+                '"Noto Sans Myanmar"',
+                "Georgia",
+                "serif",
+              ],
+              sans: [
+                '"Plus Jakarta Sans"',
+                '"Noto Sans Myanmar"',
+                "system-ui",
+                "sans-serif",
+              ],
+              myanmar: [
+                '"Noto Sans Myanmar"',
+                '"Plus Jakarta Sans"',
+                "sans-serif",
+              ],
+            },
+            colors: {
+              midnight: "#0b0a14",
+              plum: "#1a1025",
+              blush: "#ff7eb3",
+              champagne: "#ffd194",
+              rosegold: "#e8a598",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* =====================================================================
+       BASE MOBILE-FIRST & AMOLED DARK-PLUM GLASSMORPHISM THEME
+    ====================================================================== */
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        background: radial-gradient(
+          circle at 20% 8%,
+          #271338 0%,
+          #0d0a17 52%,
+          #130b1f 100%
+        );
+        background-attachment: fixed;
+        color: #f9f4fa;
+        font-family:
+          "Noto Sans Myanmar", "Plus Jakarta Sans", system-ui, sans-serif;
+      }
+
+      /* Dynamic Typography Rules for Burmese vs English (Prevents Myanmar Diacritic Clipping) */
+      body.lang-my {
+        font-family: "Noto Sans Myanmar", "Plus Jakarta Sans", sans-serif;
+        line-height: 1.9;
+      }
+      body.lang-my .font-heading {
+        font-family: "Noto Sans Myanmar", sans-serif;
+        line-height: 1.65;
+        letter-spacing: 0;
+      }
+      body.lang-my .my-text {
+        line-height: 1.95;
+      }
+
+      body.lang-en {
+        font-family: "Plus Jakarta Sans", "Noto Sans Myanmar", sans-serif;
+        line-height: 1.65;
+      }
+      body.lang-en .font-heading {
+        font-family: "Playfair Display", Georgia, serif;
+        line-height: 1.18;
+      }
+
+      /* Glassmorphism Cards & Pills */
+      .glass-card {
+        background: linear-gradient(
+          140deg,
+          rgba(255, 255, 255, 0.08) 0%,
+          rgba(255, 255, 255, 0.025) 100%
+        );
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 210, 175, 0.17);
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+
+      .glass-pill {
+        background: rgba(18, 12, 30, 0.65);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 200, 178, 0.24);
+      }
+
+      /* Rose-Gold & Champagne Gradient Text (extra vertical padding protects Myanmar upper/lower marks) */
+      .text-gradient {
+        background: linear-gradient(
+          120deg,
+          #ffd194 0%,
+          #ffa3c7 52%,
+          #ff7eb3 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        padding-top: 0.12em;
+        padding-bottom: 0.16em;
+        display: inline-block;
+      }
+
+      /* Primary Glowing Button (min 44px touch target) */
+      .btn-glow {
+        background: linear-gradient(
+          135deg,
+          #ff7eb3 0%,
+          #f59e8b 55%,
+          #ffd194 100%
+        );
+        color: #160c1f;
+        box-shadow: 0 10px 28px rgba(255, 126, 179, 0.35);
+        transition:
+          transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.22s ease,
+          filter 0.22s ease;
+        min-height: 46px;
+      }
+      .btn-glow:hover {
+        transform: translateY(-2px) scale(1.015);
+        box-shadow: 0 14px 36px rgba(255, 126, 179, 0.5);
+        filter: brightness(1.04);
+      }
+      .btn-glow:active {
+        transform: scale(0.97);
+      }
+
+      /* Active Language Toggle Pill */
+      .lang-btn {
+        min-height: 36px;
+        min-width: 44px;
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease,
+          transform 0.2s ease;
+      }
+      .lang-btn.active {
+        background: linear-gradient(135deg, #ff7eb3 0%, #ffd194 100%);
+        color: #170c22;
+        font-weight: 700;
+        box-shadow: 0 4px 14px rgba(255, 126, 179, 0.35);
+      }
+
+      /* =====================================================================
+       ANIMATIONS: HEART PULSE, AMBIENT ORBS, CANDLES, CARDS, HEARTS
+    ====================================================================== */
+      @keyframes heartPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          filter: drop-shadow(0 0 14px rgba(255, 126, 179, 0.55));
+        }
+        50% {
+          transform: scale(1.12);
+          filter: drop-shadow(0 0 26px rgba(255, 209, 148, 0.85));
+        }
+      }
+      .pulse-heart {
+        animation: heartPulse 2.1s ease-in-out infinite;
+      }
+
+      @keyframes floatOrb {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(18px, -24px) scale(1.08);
+        }
+      }
+      .ambient-orb {
+        animation: floatOrb 15s ease-in-out infinite;
+      }
+
+      @keyframes badgeGlow {
+        0%,
+        100% {
+          box-shadow:
+            0 0 24px rgba(255, 126, 179, 0.25),
+            inset 0 0 16px rgba(255, 209, 148, 0.14);
+        }
+        50% {
+          box-shadow:
+            0 0 42px rgba(255, 126, 179, 0.5),
+            inset 0 0 24px rgba(255, 209, 148, 0.28);
+        }
+      }
+      .glow-24-badge {
+        animation: badgeGlow 3.2s ease-in-out infinite;
+      }
+
+      /* Cake Candle Flames & Smoke */
+      @keyframes flameFlicker {
+        0%,
+        100% {
+          transform: scale(1) rotate(-2deg);
+          opacity: 0.96;
+        }
+        30% {
+          transform: scale(1.08, 0.93) rotate(2.2deg);
+          opacity: 1;
+        }
+        60% {
+          transform: scale(0.94, 1.07) rotate(-1.2deg);
+          opacity: 0.92;
+        }
+      }
+      .candle-flame {
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        animation: flameFlicker 1.05s ease-in-out infinite;
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+      .candle-flame.extinguished {
+        opacity: 0;
+        transform: scale(0.15) translateY(-6px);
+        animation: none;
+      }
+
+      @keyframes smokeRise {
+        0% {
+          opacity: 0.85;
+          transform: translateY(0) scale(0.5);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-34px) scale(1.9);
+        }
+      }
+      .smoke-puff {
+        opacity: 0;
+        pointer-events: none;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .smoke-puff.active {
+        animation: smokeRise 1.2s ease-out forwards;
+      }
+
+      .candle-hit {
+        cursor: pointer;
+      }
+
+      /* 24 Reasons Card Slide/Flip Animation */
+      @keyframes cardSlideInNext {
+        0% {
+          opacity: 0;
+          transform: translateX(26px) scale(0.97);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
+      }
+      @keyframes cardSlideInPrev {
+        0% {
+          opacity: 0;
+          transform: translateX(-26px) scale(0.97);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
+      }
+      .slide-next {
+        animation: cardSlideInNext 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .slide-prev {
+        animation: cardSlideInPrev 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      /* Memory Polaroid Card Hover */
+      .memory-card {
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.35s ease,
+          border-color 0.35s ease;
+      }
+      .memory-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(255, 126, 179, 0.45);
+        box-shadow: 0 22px 48px rgba(255, 126, 179, 0.16);
+      }
+
+      /* Envelope Flap Animation */
+      .envelope-flap {
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        transform-origin: top center;
+      }
+      .envelope-card:hover .envelope-flap,
+      .envelope-card.opening .envelope-flap {
+        transform: rotateX(40deg);
+      }
+
+      /* Floating Celebration Hearts */
+      @keyframes floatHeartUp {
+        0% {
+          opacity: 0;
+          transform: translateY(0) scale(0.65) rotate(0deg);
+        }
+        15% {
+          opacity: 0.95;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-72vh) scale(1.25) rotate(18deg);
+        }
+      }
+      .floating-heart {
+        position: fixed;
+        bottom: 26px;
+        pointer-events: none;
+        z-index: 60;
+        animation: floatHeartUp 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      /* Smooth Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b0a14;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #ff7eb3, #ffd194);
+        border-radius: 9999px;
+      }
+    </style>
+  </head>
+
+  <body
+    class="lang-my min-h-[100dvh] antialiased selection:bg-blush/30 selection:text-white"
+  >
+    <!-- =====================================================================
+       BACKGROUND CANVASES (BOKEH STARLIGHT + CONFETTI) & AMBIENT ORBS
+  ====================================================================== -->
+    <canvas
+      id="starCanvas"
+      class="fixed inset-0 w-full h-full pointer-events-none z-0"
+    ></canvas>
+    <canvas
+      id="confettiCanvas"
+      class="fixed inset-0 w-full h-full pointer-events-none z-50"
+    ></canvas>
+
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+      <div
+        class="ambient-orb absolute -top-24 -left-24 w-72 h-72 sm:w-[26rem] sm:h-[26rem] rounded-full opacity-25 blur-3xl"
+        style="background: radial-gradient(circle, #ff7eb3 0%, transparent 70%)"
+      ></div>
+      <div
+        class="ambient-orb absolute top-1/2 -right-24 w-72 h-72 sm:w-[25rem] sm:h-[25rem] rounded-full opacity-20 blur-3xl"
+        style="
+          background: radial-gradient(circle, #ffd194 0%, transparent 70%);
+          animation-delay: -5s;
+        "
+      ></div>
+      <div
+        class="ambient-orb absolute -bottom-24 left-1/4 w-72 h-72 rounded-full opacity-20 blur-3xl"
+        style="
+          background: radial-gradient(circle, #c084fc 0%, transparent 70%);
+          animation-delay: -9s;
+        "
+      ></div>
+    </div>
+
+    <!-- =====================================================================
+       1. TOP FLOATING CONTROLS (VISIBLE ON BOTH INTRO SCREEN & MAIN PAGE)
+          Language Switcher (မြန်မာ | EN) + Music Mute/Unmute Toggle
+  ====================================================================== -->
+    <div
+      class="fixed top-3.5 right-3.5 sm:top-5 sm:right-5 z-50 flex items-center gap-2"
+      style="padding-top: env(safe-area-inset-top)"
+    >
+      <!-- Compact Bilingual Switcher Pill -->
+      <div
+        role="group"
+        aria-label="Language switcher"
+        class="glass-pill rounded-full p-1 flex items-center gap-1 shadow-lg"
+      >
+        <button
+          id="langMyBtn"
+          type="button"
+          class="lang-btn active rounded-full px-3 text-xs sm:text-sm text-white/85 cursor-pointer"
+        >
+          မြန်မာ
+        </button>
+        <button
+          id="langEnBtn"
+          type="button"
+          class="lang-btn rounded-full px-3 text-xs sm:text-sm text-white/85 cursor-pointer"
+        >
+          EN
+        </button>
+      </div>
+
+      <!-- Music Mute / Unmute Button -->
+      <button
+        id="audioToggleBtn"
+        type="button"
+        aria-label="Toggle birthday music"
+        class="glass-pill rounded-full w-11 h-11 flex items-center justify-center text-base sm:text-lg text-champagne hover:bg-white/10 active:scale-95 transition cursor-pointer shadow-lg"
+        title="Toggle Music"
+      >
+        <span id="audioIcon">🎵</span>
+      </button>
+    </div>
+
+    <!-- =====================================================================
+       2. GRAND REVEAL INTRO SCREEN (100dvh - Mobile Friendly)
+  ====================================================================== -->
+    <section
+      id="introOverlay"
+      class="fixed inset-0 z-40 min-h-[100dvh] flex items-center justify-center p-5 transition-all duration-700 ease-out"
+      style="
+        background: radial-gradient(
+          circle at center,
+          rgba(35, 16, 52, 0.94) 0%,
+          rgba(11, 10, 20, 0.98) 100%
+        );
+      "
+    >
+      <div
+        class="glass-card rounded-3xl max-w-md w-full px-6 py-9 sm:p-10 text-center relative overflow-hidden"
+      >
+        <!-- Top Shimmer Accent -->
+        <div
+          class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px"
+          style="
+            background: linear-gradient(
+              90deg,
+              transparent,
+              #ffd194,
+              #ff7eb3,
+              transparent
+            );
+          "
+        ></div>
+
+        <!-- Glowing Pulse Heart -->
+        <div class="flex justify-center mb-5">
+          <div
+            class="w-16 h-16 rounded-full glass-pill flex items-center justify-center"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-9 h-9 pulse-heart"
+              fill="url(#introHeartGrad)"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient id="introHeartGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffd194" />
+                  <stop offset="55%" stop-color="#ff7eb3" />
+                  <stop offset="100%" stop-color="#f43f5e" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Date Badge -->
+        <div
+          class="inline-flex items-center gap-2 glass-pill rounded-full px-4 py-1.5 text-xs sm:text-sm text-champagne mb-5"
+        >
+          <span>✨</span>
+          <span data-i18n="introDate">29 . 11 . 2026</span>
+        </div>
+
+        <!-- Intro Title -->
+        <h1
+          class="font-heading text-2xl sm:text-3xl font-bold text-white mb-4"
+          data-i18n="introTitle"
+        >
+          ဘေဘီ့အတွက် ကို့ဆီက လက်ဆောင်လေးတစ်ခုရှိတယ်...
+        </h1>
+
+        <!-- Intro Subtitle -->
+        <p
+          class="my-text text-sm sm:text-base text-white/75 mb-8 px-1"
+          data-i18n="introSubtitle"
+        >
+          ဖုန်းအသံလေး နည်းနည်းဖွင့်ထားပြီး ဘေဘီ့အတွက် ကိုသီးသန့်လုပ်ပေးထားတဲ့ ၂၄
+          နှစ်ပြည့် Surprise လေးကို ဖွင့်ကြည့်လိုက်ပါဦးနော်။
+        </p>
+
+        <!-- Tap to Open Button -->
+        <button
+          id="openGiftBtn"
+          type="button"
+          class="btn-glow w-full rounded-full px-6 py-3.5 font-semibold text-sm sm:text-base cursor-pointer inline-flex items-center justify-center gap-2"
+        >
+          <span data-i18n="introBtn">ကို့ရဲ့ Surprise လေး ဖွင့်ကြည့်မယ်</span>
+          <span>✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+       MAIN WEBSITE CONTENT
+  ====================================================================== -->
+    <main
+      id="mainContent"
+      class="relative z-10 opacity-0 transition-opacity duration-1000 pointer-events-none"
+    >
+      <!-- ===================================================================
+         3. HERO SECTION (100dvh - Tall Mobile AMOLED Optimized)
+    ==================================================================== -->
+      <section
+        class="min-h-[100dvh] flex flex-col items-center justify-center text-center px-5 pt-24 pb-12 max-w-3xl mx-auto"
+      >
+        <!-- Animated Glowing "24" Badge -->
+        <div
+          class="glow-24-badge glass-pill w-24 h-24 sm:w-28 sm:h-28 rounded-full flex flex-col items-center justify-center mb-6 relative"
+        >
+          <span
+            class="text-[10px] uppercase tracking-[0.22em] text-champagne/80"
+            data-i18n="heroBadgeTop"
+          >
+            Sweet
+          </span>
+          <span
+            id="heroNumber24"
+            class="font-serif text-4xl sm:text-5xl font-bold text-gradient leading-none"
+          >
+            24
+          </span>
+        </div>
+
+        <!-- Date Pill -->
+        <div
+          class="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm text-champagne mb-6"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-blush animate-pulse"></span>
+          <span data-i18n="heroDateBadge">29 . 11 . 2026</span>
+        </div>
+
+        <!-- Romantic Birthday Headline -->
+        <h1
+          class="font-heading text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-5"
+        >
+          <span data-i18n="heroHeadline">Happy 24th Birthday ပါ</span>
+          <br />
+          <span id="herNameDisplay" class="text-gradient mt-1">ဘေဘီလေး</span>
+        </h1>
+
+        <!-- Sweet LDR Subtitle -->
+        <p
+          class="my-text max-w-xl text-sm sm:text-lg text-white/80 mb-9 px-1"
+          data-i18n="heroSubtitle"
+        >
+          တစ်နှစ်ကျော် ဝေးနေပေမယ့် ကို့နှလုံးသားက ဘေဘီ့အနားမှာပဲ အမြဲရှိတယ်နော်
+          💖။ ဒီနေ့လေးက ဘေဘီ့အတွက် အပျော်ဆုံးနဲ့ အလှဆုံး ၂၄ နှစ်ပြည့် မွေးနေ့လေး
+          ဖြစ်ပါစေ။
+        </p>
+
+        <!-- Quick Jump Buttons (Touch-Friendly >= 44px) -->
+        <div
+          class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto"
+        >
+          <a
+            href="#wish-cake"
+            class="btn-glow w-full sm:w-auto rounded-full px-7 py-3 text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2"
+          >
+            <span data-i18n="heroCtaCake">မွေးနေ့ကိတ်မုန့် မှုတ်မယ်</span>
+            <span>🎂</span>
+          </a>
+          <a
+            href="#reasons-section"
+            class="glass-pill hover:bg-white/10 active:scale-95 transition w-full sm:w-auto min-h-[46px] rounded-full px-6 py-3 text-sm sm:text-base font-medium text-white/90 inline-flex items-center justify-center gap-2"
+          >
+            <span data-i18n="heroCtaReasons"
+              >ဘေဘီ့ကို ချစ်ရတဲ့ အကြောင်း ၂၄ ခု</span
+            >
+            <span>💖</span>
+          </a>
+        </div>
+
+        <!-- Scroll Hint -->
+        <div
+          class="mt-12 flex flex-col items-center gap-1.5 text-white/45 text-xs"
+        >
+          <span data-i18n="scrollHint">အောက်ကို ဆက်ဆွဲကြည့်ပါဦး ဘေဘီ</span>
+          <span class="animate-bounce text-champagne text-base">↓</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         4. INTERACTIVE BIRTHDAY CAKE ("2", "4" + Decorative Tappable Candles)
+    ==================================================================== -->
+      <section
+        id="wish-cake"
+        class="py-14 sm:py-22 px-4 sm:px-6 max-w-2xl mx-auto"
+      >
+        <div
+          class="glass-card rounded-3xl px-5 py-8 sm:p-11 text-center relative overflow-hidden"
+        >
+          <span
+            class="text-xs sm:text-sm tracking-wider text-champagne/90 font-medium"
+            data-i18n="cakeEyebrow"
+          >
+            မျက်လုံးလေးမှိတ်ပြီး ဆုတောင်းလိုက်နော် ဘေဘီ
+          </span>
+
+          <h2
+            class="font-heading text-2xl sm:text-4xl font-bold text-white mt-2 mb-3"
+            data-i18n="cakeTitle"
+          >
+            ဘေဘီ့အတွက် ၂၄ နှစ်ပြည့် မွေးနေ့ကိတ်မုန့်
+          </h2>
+
+          <p
+            id="cakePrompt"
+            class="my-text text-xs sm:text-base text-white/70 mb-4 max-w-md mx-auto"
+            data-i18n="cakePromptLit"
+          >
+            ဖယောင်းတိုင်တစ်တိုင်ချင်းစီကို နှိပ်ပြီး မှုတ်လို့ရသလို
+            အောက်ကခလုတ်လေးနှိပ်ပြီး အားလုံးတစ်ပြိုင်တည်း မှုတ်လိုက်လည်း ရတယ်နော်
+            ဘေဘီ။
+          </p>
+
+          <!-- Candles Remaining Counter Pill -->
+          <div
+            class="inline-flex items-center gap-2 glass-pill rounded-full px-4 py-1 text-xs text-champagne/90 mb-3"
+          >
+            <span>🕯️</span>
+            <span id="candlesStatusText"></span>
+          </div>
+
+          <!-- Stylish Modern SVG 24th Birthday Cake -->
+          <div class="flex justify-center my-2">
+            <div
+              class="relative select-none w-full max-w-[310px] sm:max-w-[340px]"
+            >
+              <!-- Warm Ambient Candlelight Halo -->
+              <div
+                id="candleGlowHalo"
+                class="absolute top-2 left-1/2 -translate-x-1/2 w-56 h-28 rounded-full blur-2xl transition-opacity duration-500 pointer-events-none"
+                style="
+                  background: radial-gradient(
+                    circle,
+                    rgba(255, 209, 148, 0.45) 0%,
+                    rgba(255, 126, 179, 0.16) 62%,
+                    transparent 100%
+                  );
+                "
+              ></div>
+
+              <svg
+                viewBox="0 0 340 270"
+                class="w-full h-auto drop-shadow-[0_18px_35px_rgba(0,0,0,0.5)]"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient id="tierTop" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#402252" />
+                    <stop offset="100%" stop-color="#22122e" />
+                  </linearGradient>
+                  <linearGradient id="tierBottom" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#4c265c" />
+                    <stop offset="100%" stop-color="#261333" />
+                  </linearGradient>
+                  <linearGradient id="roseDrip" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#ff7eb3" />
+                    <stop offset="50%" stop-color="#f6a09a" />
+                    <stop offset="100%" stop-color="#ffd194" />
+                  </linearGradient>
+                  <linearGradient id="candleGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffe5be" />
+                    <stop offset="100%" stop-color="#e5989b" />
+                  </linearGradient>
+                  <linearGradient id="slimCandle" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff9ec4" />
+                    <stop offset="100%" stop-color="#ffd194" />
+                  </linearGradient>
+                  <radialGradient id="flameGrad" cx="50%" cy="65%" r="55%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="40%" stop-color="#ffe082" />
+                    <stop offset="85%" stop-color="#ff8a65" />
+                    <stop offset="100%" stop-color="#ff7eb3" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- ===== CANDLE 0: Left Decorative Candle (Tappable) ===== -->
+                <g
+                  class="candle-hit"
+                  data-candle-index="0"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Left decorative candle"
+                >
+                  <rect
+                    x="86"
+                    y="45"
+                    width="32"
+                    height="82"
+                    fill="transparent"
+                  />
+                  <g class="smoke-puff" id="smoke-0">
+                    <circle
+                      cx="102"
+                      cy="70"
+                      r="5"
+                      fill="rgba(255,255,255,0.5)"
+                    />
+                    <circle
+                      cx="107"
+                      cy="62"
+                      r="3.5"
+                      fill="rgba(255,255,255,0.3)"
+                    />
+                  </g>
+                  <line
+                    x1="102"
+                    y1="74"
+                    x2="102"
+                    y2="82"
+                    stroke="#d4c4d8"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                  <g
+                    class="candle-flame"
+                    id="flame-0"
+                    style="animation-delay: 0.1s"
+                  >
+                    <path
+                      d="M102 52 C108 61 109 70 102 74 C95 70 96 61 102 52 Z"
+                      fill="url(#flameGrad)"
+                    />
+                    <ellipse
+                      cx="102"
+                      cy="67"
+                      rx="2.4"
+                      ry="4.5"
+                      fill="#fffdf5"
+                      opacity="0.92"
+                    />
+                  </g>
+                  <rect
+                    x="97"
+                    y="82"
+                    width="10"
+                    height="42"
+                    rx="5"
+                    fill="url(#slimCandle)"
+                  />
+                  <line
+                    x1="97"
+                    y1="94"
+                    x2="107"
+                    y2="90"
+                    stroke="rgba(255,255,255,0.5)"
+                    stroke-width="1.5"
+                  />
+                  <line
+                    x1="97"
+                    y1="106"
+                    x2="107"
+                    y2="102"
+                    stroke="rgba(255,255,255,0.5)"
+                    stroke-width="1.5"
+                  />
+                </g>
+
+                <!-- ===== CANDLE 1: Numeral "2" Candle (Tappable) ===== -->
+                <g
+                  class="candle-hit"
+                  data-candle-index="1"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Number 2 candle"
+                >
+                  <rect
+                    x="122"
+                    y="20"
+                    width="46"
+                    height="106"
+                    fill="transparent"
+                  />
+                  <g class="smoke-puff" id="smoke-1">
+                    <circle
+                      cx="145"
+                      cy="48"
+                      r="6"
+                      fill="rgba(255,255,255,0.5)"
+                    />
+                    <circle
+                      cx="151"
+                      cy="40"
+                      r="4"
+                      fill="rgba(255,255,255,0.32)"
+                    />
+                  </g>
+                  <line
+                    x1="145"
+                    y1="54"
+                    x2="145"
+                    y2="64"
+                    stroke="#d4c4d8"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <g class="candle-flame" id="flame-1">
+                    <path
+                      d="M145 24 C153 36 155 48 145 54 C135 48 137 36 145 24 Z"
+                      fill="url(#flameGrad)"
+                    />
+                    <ellipse
+                      cx="145"
+                      cy="44"
+                      rx="3.2"
+                      ry="6"
+                      fill="#fffdf5"
+                      opacity="0.92"
+                    />
+                  </g>
+                  <text
+                    x="145"
+                    y="112"
+                    text-anchor="middle"
+                    font-family="'Playfair Display', serif"
+                    font-weight="700"
+                    font-size="56"
+                    fill="url(#candleGold)"
+                    stroke="#ffd194"
+                    stroke-width="1"
+                  >
+                    2
+                  </text>
+                  <rect
+                    x="142"
+                    y="112"
+                    width="6"
+                    height="14"
+                    rx="3"
+                    fill="#ffd194"
+                    opacity="0.9"
+                  />
+                </g>
+
+                <!-- ===== CANDLE 2: Numeral "4" Candle (Tappable) ===== -->
+                <g
+                  class="candle-hit"
+                  data-candle-index="2"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Number 4 candle"
+                >
+                  <rect
+                    x="172"
+                    y="20"
+                    width="46"
+                    height="106"
+                    fill="transparent"
+                  />
+                  <g class="smoke-puff" id="smoke-2">
+                    <circle
+                      cx="195"
+                      cy="48"
+                      r="6"
+                      fill="rgba(255,255,255,0.5)"
+                    />
+                    <circle
+                      cx="189"
+                      cy="40"
+                      r="4"
+                      fill="rgba(255,255,255,0.32)"
+                    />
+                  </g>
+                  <line
+                    x1="195"
+                    y1="54"
+                    x2="195"
+                    y2="64"
+                    stroke="#d4c4d8"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <g
+                    class="candle-flame"
+                    id="flame-2"
+                    style="animation-delay: 0.25s"
+                  >
+                    <path
+                      d="M195 24 C203 36 205 48 195 54 C185 48 187 36 195 24 Z"
+                      fill="url(#flameGrad)"
+                    />
+                    <ellipse
+                      cx="195"
+                      cy="44"
+                      rx="3.2"
+                      ry="6"
+                      fill="#fffdf5"
+                      opacity="0.92"
+                    />
+                  </g>
+                  <text
+                    x="195"
+                    y="112"
+                    text-anchor="middle"
+                    font-family="'Playfair Display', serif"
+                    font-weight="700"
+                    font-size="56"
+                    fill="url(#candleGold)"
+                    stroke="#ffd194"
+                    stroke-width="1"
+                  >
+                    4
+                  </text>
+                  <rect
+                    x="192"
+                    y="112"
+                    width="6"
+                    height="14"
+                    rx="3"
+                    fill="#ffd194"
+                    opacity="0.9"
+                  />
+                </g>
+
+                <!-- ===== CANDLE 3: Right Decorative Candle (Tappable) ===== -->
+                <g
+                  class="candle-hit"
+                  data-candle-index="3"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Right decorative candle"
+                >
+                  <rect
+                    x="222"
+                    y="45"
+                    width="32"
+                    height="82"
+                    fill="transparent"
+                  />
+                  <g class="smoke-puff" id="smoke-3">
+                    <circle
+                      cx="238"
+                      cy="70"
+                      r="5"
+                      fill="rgba(255,255,255,0.5)"
+                    />
+                    <circle
+                      cx="233"
+                      cy="62"
+                      r="3.5"
+                      fill="rgba(255,255,255,0.3)"
+                    />
+                  </g>
+                  <line
+                    x1="238"
+                    y1="74"
+                    x2="238"
+                    y2="82"
+                    stroke="#d4c4d8"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                  <g
+                    class="candle-flame"
+                    id="flame-3"
+                    style="animation-delay: 0.4s"
+                  >
+                    <path
+                      d="M238 52 C244 61 245 70 238 74 C231 70 232 61 238 52 Z"
+                      fill="url(#flameGrad)"
+                    />
+                    <ellipse
+                      cx="238"
+                      cy="67"
+                      rx="2.4"
+                      ry="4.5"
+                      fill="#fffdf5"
+                      opacity="0.92"
+                    />
+                  </g>
+                  <rect
+                    x="233"
+                    y="82"
+                    width="10"
+                    height="42"
+                    rx="5"
+                    fill="url(#slimCandle)"
+                  />
+                  <line
+                    x1="233"
+                    y1="94"
+                    x2="243"
+                    y2="90"
+                    stroke="rgba(255,255,255,0.5)"
+                    stroke-width="1.5"
+                  />
+                  <line
+                    x1="233"
+                    y1="106"
+                    x2="243"
+                    y2="102"
+                    stroke="rgba(255,255,255,0.5)"
+                    stroke-width="1.5"
+                  />
+                </g>
+
+                <!-- Top Cake Tier -->
+                <rect
+                  x="88"
+                  y="122"
+                  width="164"
+                  height="54"
+                  rx="14"
+                  fill="url(#tierTop)"
+                  stroke="rgba(255,209,148,0.28)"
+                  stroke-width="1.2"
+                />
+                <path
+                  d="M88 132 C88 124 96 122 108 122 L232 122 C244 122 252 124 252 132 L252 142 C242 147 238 134 227 136 C216 138 214 153 203 153 C192 153 190 137 178 137 C166 137 164 150 153 150 C142 150 140 136 128 136 C116 136 112 148 101 148 C94 148 91 144 88 142 Z"
+                  fill="url(#roseDrip)"
+                  opacity="0.93"
+                />
+
+                <!-- Bottom Cake Tier -->
+                <rect
+                  x="56"
+                  y="172"
+                  width="228"
+                  height="64"
+                  rx="16"
+                  fill="url(#tierBottom)"
+                  stroke="rgba(255,209,148,0.28)"
+                  stroke-width="1.2"
+                />
+                <path
+                  d="M56 183 C56 175 64 172 76 172 L264 172 C276 172 284 175 284 183 L284 193 C274 199 268 185 256 187 C244 189 242 205 229 205 C216 205 214 188 201 188 C188 188 185 202 172 202 C159 202 156 187 143 187 C130 187 127 203 114 203 C101 203 98 188 85 188 C74 188 64 197 56 193 Z"
+                  fill="url(#roseDrip)"
+                  opacity="0.92"
+                />
+
+                <!-- Champagne & Blush Sugar Pearls -->
+                <circle cx="92" cy="218" r="3" fill="#ffd194" opacity="0.88" />
+                <circle
+                  cx="122"
+                  cy="221"
+                  r="2.6"
+                  fill="#ff9ec4"
+                  opacity="0.88"
+                />
+                <circle cx="154" cy="218" r="3" fill="#ffd194" opacity="0.88" />
+                <circle cx="186" cy="218" r="3" fill="#ffd194" opacity="0.88" />
+                <circle
+                  cx="218"
+                  cy="221"
+                  r="2.6"
+                  fill="#ff9ec4"
+                  opacity="0.88"
+                />
+                <circle cx="248" cy="218" r="3" fill="#ffd194" opacity="0.88" />
+
+                <!-- Cake Plate -->
+                <ellipse
+                  cx="170"
+                  cy="240"
+                  rx="138"
+                  ry="12"
+                  fill="rgba(255, 209, 148, 0.16)"
+                  stroke="rgba(255, 209, 148, 0.35)"
+                  stroke-width="1.2"
+                />
+                <ellipse
+                  cx="170"
+                  cy="239"
+                  rx="108"
+                  ry="6"
+                  fill="rgba(255, 255, 255, 0.06)"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Wish Revealed Box -->
+          <div
+            id="wishMessageBox"
+            class="hidden max-w-md mx-auto mt-3 mb-5 glass-pill rounded-2xl p-4 my-text text-sm sm:text-base text-champagne font-medium"
+            data-i18n="cakeWishMessage"
+          >
+            ✨ ဘေဘီ ဆုတောင်းလိုက်သမျှ အကုန်လုံး ပြည့်ဝပါစေနော်။ အဝေးကနေပဲ
+            ဖြစ်ဖြစ် ကိုက ဘေဘီ့ဘေးမှာ အမြဲရှိနေပေးမယ် 💝 ✨
+          </div>
+
+          <!-- Cake Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
+            <button
+              id="blowCandlesBtn"
+              type="button"
+              class="btn-glow w-full sm:w-auto rounded-full px-7 py-3 text-sm sm:text-base font-semibold cursor-pointer inline-flex items-center justify-center gap-2"
+            >
+              <span data-i18n="cakeBlowBtn"
+                >ဖယောင်းတိုင်အားလုံး မှုတ်ပြီး ဆုတောင်းမယ်</span
+              >
+              <span>🌬️</span>
+            </button>
+
+            <button
+              id="relightCandlesBtn"
+              type="button"
+              class="hidden glass-pill hover:bg-white/10 active:scale-95 transition w-full sm:w-auto min-h-[46px] rounded-full px-6 py-3 text-sm sm:text-base font-medium text-champagne cursor-pointer inline-flex items-center justify-center gap-2"
+            >
+              <span data-i18n="cakeRelightBtn">ဖယောင်းတိုင် ပြန်ထွန်းမယ်</span>
+              <span>✨</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         5. INTERACTIVE "24 REASONS I LOVE YOU" SWIPEABLE CARD DECK
+    ==================================================================== -->
+      <section
+        id="reasons-section"
+        class="py-14 sm:py-22 px-4 sm:px-6 max-w-2xl mx-auto"
+      >
+        <div class="text-center mb-9">
+          <span
+            class="text-xs sm:text-sm tracking-wider text-champagne/90 font-medium"
+            data-i18n="reasonsEyebrow"
+          >
+            ဘေဘီ့အသက် တစ်နှစ်ချင်းစီအတွက် ကို့ရင်ထဲက စကားလေးတွေ
+          </span>
+          <h2
+            class="font-heading text-2xl sm:text-4xl font-bold text-white mt-2"
+            data-i18n="reasonsTitle"
+          >
+            ဘေဘီ့ကို ကိုချစ်ရတဲ့ အကြောင်း ၂၄ ခု
+          </h2>
+        </div>
+
+        <!-- Stacked Card Deck -->
+        <div class="relative">
+          <div
+            class="absolute inset-x-4 -bottom-3 h-full rounded-3xl glass-card opacity-40 scale-[0.96] pointer-events-none"
+          ></div>
+          <div
+            class="absolute inset-x-8 -bottom-6 h-full rounded-3xl glass-card opacity-20 scale-[0.92] pointer-events-none"
+          ></div>
+
+          <div
+            id="reasonCard"
+            class="glass-card rounded-3xl px-6 py-7 sm:p-10 min-h-[290px] sm:min-h-[300px] flex flex-col justify-between relative z-10 select-none touch-pan-y"
+          >
+            <!-- Top Bar: Counter + Progress Bar -->
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <span
+                id="reasonCounter"
+                class="glass-pill rounded-full px-4 py-1 text-xs sm:text-sm font-semibold text-champagne"
+              >
+                ၁ / ၂၄
+              </span>
+              <div
+                class="flex-1 max-w-[160px] h-1.5 rounded-full bg-white/10 overflow-hidden"
+              >
+                <div
+                  id="reasonProgress"
+                  class="h-full rounded-full transition-all duration-500"
+                  style="
+                    width: 4.16%;
+                    background: linear-gradient(90deg, #ff7eb3, #ffd194);
+                  "
+                ></div>
+              </div>
+            </div>
+
+            <!-- Reason Body -->
+            <div id="reasonContent" class="my-auto py-2 text-center">
+              <div id="reasonEmoji" class="text-3xl sm:text-4xl mb-4">✨</div>
+              <p
+                id="reasonText"
+                class="my-text text-base sm:text-xl font-medium text-white/95 px-1"
+              ></p>
+            </div>
+
+            <!-- Mobile Swipe Hint -->
+            <p
+              class="text-center text-[11px] sm:text-xs text-white/40 mt-5"
+              data-i18n="reasonsSwipeHint"
+            >
+              ← ဘယ်ညာ ပွတ်ဆွဲပြီး ဖတ်လို့ရသလို အောက်ကခလုတ်လေးတွေလည်း
+              နှိပ်ကြည့်နော် →
+            </p>
+          </div>
+        </div>
+
+        <!-- Touch-Friendly Deck Controls -->
+        <div class="flex items-center justify-center gap-2.5 sm:gap-3 mt-10">
+          <button
+            id="prevReasonBtn"
+            type="button"
+            class="glass-pill hover:bg-white/10 active:scale-95 transition min-h-[46px] rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium text-white cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <span>←</span>
+            <span data-i18n="btnPrev">ရှေ့တစ်ခု</span>
+          </button>
+
+          <button
+            id="randomReasonBtn"
+            type="button"
+            class="btn-glow rounded-full px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <span data-i18n="btnRandom">ကျပန်းရွေးမယ်</span>
+            <span>🎲</span>
+          </button>
+
+          <button
+            id="nextReasonBtn"
+            type="button"
+            class="glass-pill hover:bg-white/10 active:scale-95 transition min-h-[46px] rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium text-white cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <span data-i18n="btnNext">နောက်တစ်ခု</span>
+            <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         6. MEMORY POLAROID GALLERY (1 col on Mobile, 2 cols on Desktop)
+         CUSTOMIZE PHOTOS:
+         1. Create a folder named "images" next to index.html
+         2. Add photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg
+         3. Uncomment the <img> line inside each card below!
+    ==================================================================== -->
+      <section
+        id="memories"
+        class="py-14 sm:py-22 px-4 sm:px-6 max-w-4xl mx-auto"
+      >
+        <div class="text-center mb-10">
+          <span
+            class="text-xs sm:text-sm tracking-wider text-champagne/90 font-medium"
+            data-i18n="memoriesEyebrow"
+          >
+            ကိုနဲ့ ဘေဘီရဲ့ အမှတ်တရလေးတွေ
+          </span>
+          <h2
+            class="font-heading text-2xl sm:text-4xl font-bold text-white mt-2"
+            data-i18n="memoriesTitle"
+          >
+            ဘယ်တော့မှ မမေ့နိုင်တဲ့ အချိန်လေးတွေ
+          </h2>
+          <p
+            class="my-text text-xs sm:text-base text-white/65 mt-2 max-w-lg mx-auto"
+            data-i18n="memoriesSubtitle"
+          >
+            ဘေဘီနဲ့အတူ ရှိခဲ့တဲ့ နေ့ရက်တိုင်းက ကို့အတွက် အပျော်ဆုံးနဲ့
+            အလွမ်းဆုံး အမှတ်တရလေးတွေပါပဲ။
+          </p>
+        </div>
+
+        <!-- Responsive Grid: 1 column on mobile (Redmi Note 14 Pro), 2 columns on desktop -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- MEMORY 1: Kalaw Trip -->
+          <article class="memory-card glass-card rounded-3xl p-4 flex flex-col">
+            <div
+              class="relative aspect-[4/3] sm:aspect-[4/4] rounded-2xl overflow-hidden mb-4 flex items-center justify-center bg-gradient-to-br from-[#3a1c4a] via-[#7c3462] to-[#e89f8d]"
+            >
+              <!-- CUSTOMIZE: Uncomment line below after adding images/photo1.jpg -->
+              <!-- <img src="images/photo1.jpg" alt="Our Kalaw Trip" class="w-full h-full object-cover" onerror="this.style.display='none'" /> -->
+              <div
+                class="text-center p-6 pointer-events-none flex flex-col items-center"
+              >
+                <div
+                  class="w-12 h-12 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center mb-3"
+                >
+                  <svg
+                    class="w-6 h-6 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+                    />
+                    <circle cx="12" cy="13" r="3.5" />
+                  </svg>
+                </div>
+                <p class="text-xs font-medium text-white/85">
+                  images/photo1.jpg
+                </p>
+              </div>
+              <span
+                class="absolute top-3 left-3 glass-pill rounded-full px-3 py-1 text-[11px] font-medium text-white"
+                data-i18n="mem1Tag"
+              >
+                အမှတ်တရ ၀၁
+              </span>
+            </div>
+            <div class="px-1.5 pb-1">
+              <p class="text-xs text-champagne/90 mb-1" data-i18n="mem1Date">
+                ကလော • တောင်ပေါ်လေညင်းလေး
+              </p>
+              <h3
+                class="font-heading text-lg sm:text-xl text-white font-semibold mb-1.5"
+                data-i18n="mem1Title"
+              >
+                ကလောခရီးစဉ်လေး
+              </h3>
+              <p
+                class="my-text text-xs sm:text-sm text-white/70"
+                data-i18n="mem1Desc"
+              >
+                ကလောရဲ့ အေးမြတဲ့ လေညင်းလေးအောက်မှာ ဘေဘီနဲ့အတူ လမ်းလျှောက်ရင်း
+                ပျော်ခဲ့ရတဲ့ ခရီးစဉ်လေးက ကို့အတွက် ဘယ်တော့မှ မမေ့နိုင်တဲ့
+                အမှတ်တရပါပဲ။
+              </p>
+            </div>
+          </article>
+
+          <!-- MEMORY 2: Taunggyi Tea Shop Dates -->
+          <article class="memory-card glass-card rounded-3xl p-4 flex flex-col">
+            <div
+              class="relative aspect-[4/3] sm:aspect-[4/4] rounded-2xl overflow-hidden mb-4 flex items-center justify-center bg-gradient-to-br from-[#231942] via-[#5e548e] to-[#ff9ec4]"
+            >
+              <!-- CUSTOMIZE: Uncomment line below after adding images/photo2.jpg -->
+              <!-- <img src="images/photo2.jpg" alt="Taunggyi Tea Shop Dates" class="w-full h-full object-cover" onerror="this.style.display='none'" /> -->
+              <div
+                class="text-center p-6 pointer-events-none flex flex-col items-center"
+              >
+                <div
+                  class="w-12 h-12 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center mb-3"
+                >
+                  <svg
+                    class="w-6 h-6 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+                    />
+                    <circle cx="12" cy="13" r="3.5" />
+                  </svg>
+                </div>
+                <p class="text-xs font-medium text-white/85">
+                  images/photo2.jpg
+                </p>
+              </div>
+              <span
+                class="absolute top-3 left-3 glass-pill rounded-full px-3 py-1 text-[11px] font-medium text-white"
+                data-i18n="mem2Tag"
+              >
+                အမှတ်တရ ၀၂
+              </span>
+            </div>
+            <div class="px-1.5 pb-1">
+              <p class="text-xs text-champagne/90 mb-1" data-i18n="mem2Date">
+                တောင်ကြီး • လက်ဖက်ရည်နွေးနွေးလေး
+              </p>
+              <h3
+                class="font-heading text-lg sm:text-xl text-white font-semibold mb-1.5"
+                data-i18n="mem2Title"
+              >
+                တောင်ကြီး လက်ဖက်ရည်ဆိုင်လေးတွေ
+              </h3>
+              <p
+                class="my-text text-xs sm:text-sm text-white/70"
+                data-i18n="mem2Desc"
+              >
+                တောင်ကြီးမှာ အတူရှိတုန်းက လက်ဖက်ရည်ဆိုင်လေးထိုင်ပြီး
+                လက်ဖက်ရည်နွေးနွေးလေးသောက်ရင်း စကားတွေအများကြီးပြောပြီး
+                ရယ်မောခဲ့ကြတာလေးတွေကို အရမ်းသတိရတယ်။
+              </p>
+            </div>
+          </article>
+
+          <!-- MEMORY 3: Over a year of LDR -->
+          <article class="memory-card glass-card rounded-3xl p-4 flex flex-col">
+            <div
+              class="relative aspect-[4/3] sm:aspect-[4/4] rounded-2xl overflow-hidden mb-4 flex items-center justify-center bg-gradient-to-br from-[#2d1438] via-[#a33b6c] to-[#ffd194]"
+            >
+              <!-- CUSTOMIZE: Uncomment line below after adding images/photo3.jpg -->
+              <!-- <img src="images/photo3.jpg" alt="Miles Apart, Hearts Together" class="w-full h-full object-cover" onerror="this.style.display='none'" /> -->
+              <div
+                class="text-center p-6 pointer-events-none flex flex-col items-center"
+              >
+                <div
+                  class="w-12 h-12 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center mb-3"
+                >
+                  <svg
+                    class="w-6 h-6 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+                    />
+                    <circle cx="12" cy="13" r="3.5" />
+                  </svg>
+                </div>
+                <p class="text-xs font-medium text-white/85">
+                  images/photo3.jpg
+                </p>
+              </div>
+              <span
+                class="absolute top-3 left-3 glass-pill rounded-full px-3 py-1 text-[11px] font-medium text-white"
+                data-i18n="mem3Tag"
+              >
+                အမှတ်တရ ၀၃
+              </span>
+            </div>
+            <div class="px-1.5 pb-1">
+              <p class="text-xs text-champagne/90 mb-1" data-i18n="mem3Date">
+                အဝေးကနေ ချစ်နေရတဲ့ နေ့ရက်များ
+              </p>
+              <h3
+                class="font-heading text-lg sm:text-xl text-white font-semibold mb-1.5"
+                data-i18n="mem3Title"
+              >
+                တစ်နှစ်ကျော် ဝေးနေရတဲ့ အလွမ်းတွေ
+              </h3>
+              <p
+                class="my-text text-xs sm:text-sm text-white/70"
+                data-i18n="mem3Desc"
+              >
+                တစ်နှစ်ကျော် ဝေးနေရလို့ လူချင်းမတွေ့ရသေးပေမယ့် Video Call
+                လေးတွေ၊ ညဘက်စကားပြောဖြစ်တာလေးတွေနဲ့ ပြန်တွေ့မယ့်ရက်ကို ကိုအမြဲ
+                ရေတွက်နေတယ်နော် ဘေဘီ။
+              </p>
+            </div>
+          </article>
+
+          <!-- MEMORY 4: To Many More Years Together -->
+          <article class="memory-card glass-card rounded-3xl p-4 flex flex-col">
+            <div
+              class="relative aspect-[4/3] sm:aspect-[4/4] rounded-2xl overflow-hidden mb-4 flex items-center justify-center bg-gradient-to-br from-[#1b1433] via-[#6d326d] to-[#f4a261]"
+            >
+              <!-- CUSTOMIZE: Uncomment line below after adding images/photo4.jpg -->
+              <!-- <img src="images/photo4.jpg" alt="To Many More Years Together" class="w-full h-full object-cover" onerror="this.style.display='none'" /> -->
+              <div
+                class="text-center p-6 pointer-events-none flex flex-col items-center"
+              >
+                <div
+                  class="w-12 h-12 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center mb-3"
+                >
+                  <svg
+                    class="w-6 h-6 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+                    />
+                    <circle cx="12" cy="13" r="3.5" />
+                  </svg>
+                </div>
+                <p class="text-xs font-medium text-white/85">
+                  images/photo4.jpg
+                </p>
+              </div>
+              <span
+                class="absolute top-3 left-3 glass-pill rounded-full px-3 py-1 text-[11px] font-medium text-white"
+                data-i18n="mem4Tag"
+              >
+                အမှတ်တရ ၀၄
+              </span>
+            </div>
+            <div class="px-1.5 pb-1">
+              <p class="text-xs text-champagne/90 mb-1" data-i18n="mem4Date">
+                အသက် ၂၄ နှစ်မှ နောင်နှစ်ပေါင်းများစွာဆီသို့
+              </p>
+              <h3
+                class="font-heading text-lg sm:text-xl text-white font-semibold mb-1.5"
+                data-i18n="mem4Title"
+              >
+                နောင်နှစ်ပေါင်းများစွာ အတူတူ
+              </h3>
+              <p
+                class="my-text text-xs sm:text-sm text-white/70"
+                data-i18n="mem4Desc"
+              >
+                ဒီနှစ်မွေးနေ့မှာ အနားမှာ မရှိပေးနိုင်သေးပေမယ့် နောင်လာမယ့်
+                မွေးနေ့တိုင်းနဲ့ ခရီးတွေအများကြီးကို ဘေဘီနဲ့အတူတူ
+                ဖြတ်သန်းသွားမယ်နော်။
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         7. INTERACTIVE UNFOLDING LOVE LETTER (SEALED ENVELOPE WITH WAX HEART)
+    ==================================================================== -->
+      <section
+        id="love-letter"
+        class="py-14 sm:py-22 px-4 sm:px-6 max-w-2xl mx-auto"
+      >
+        <div class="text-center mb-9">
+          <span
+            class="text-xs sm:text-sm tracking-wider text-champagne/90 font-medium"
+            data-i18n="letterEyebrow"
+          >
+            ကို့ရင်ထဲက မွေးနေ့ဆုတောင်းလေး
+          </span>
+          <h2
+            class="font-heading text-2xl sm:text-4xl font-bold text-white mt-2"
+            data-i18n="letterTitle"
+          >
+            ဘေဘီ့အတွက် မွေးနေ့စာလွှာ
+          </h2>
+        </div>
+
+        <!-- Sealed Envelope Card -->
+        <div
+          id="openLetterCard"
+          role="button"
+          tabindex="0"
+          aria-label="Open birthday love letter"
+          class="envelope-card glass-card rounded-3xl px-6 py-9 sm:p-12 text-center cursor-pointer relative overflow-hidden group"
+        >
+          <!-- Envelope Visual with Wax Heart Seal -->
+          <div class="relative max-w-[270px] mx-auto mb-7">
+            <div
+              class="w-full h-40 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 border border-champagne/25 relative overflow-hidden flex items-center justify-center shadow-inner"
+            >
+              <svg
+                viewBox="0 0 320 120"
+                class="envelope-flap absolute top-0 left-0 w-full h-24 drop-shadow-md"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M0 0 L160 96 L320 0 Z"
+                  fill="rgba(255, 190, 175, 0.17)"
+                  stroke="rgba(255, 209, 148, 0.36)"
+                  stroke-width="1.5"
+                />
+              </svg>
+
+              <!-- Wax Heart Seal -->
+              <div
+                class="relative z-10 w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110"
+                style="
+                  background: radial-gradient(
+                    circle at 35% 35%,
+                    #ffd194,
+                    #ff7eb3 65%,
+                    #e11d48
+                  );
+                "
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="w-7 h-7 text-[#220d26]"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <h3
+            class="font-heading text-xl sm:text-2xl font-bold text-white mb-2"
+            data-i18n="envelopeTitle"
+          >
+            ဘေဘီတစ်ယောက်တည်း ဖတ်ဖို့
+          </h3>
+          <p
+            class="my-text text-xs sm:text-base text-white/70 mb-7"
+            data-i18n="envelopeSubtitle"
+          >
+            ၂၄ နှစ်ပြည့် မွေးနေ့လေးမှာ ဘေဘီ့အတွက် ကိုယ်တိုင်ရေးပေးထားတဲ့
+            မွေးနေ့ဆုတောင်းစာလေးပါ။
+          </p>
+
+          <span
+            class="btn-glow inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm sm:text-base font-semibold"
+          >
+            <span data-i18n="envelopeBtn">စာအိတ်လေး ဖွင့်ဖတ်မယ်</span>
+            <span>💌</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer
+        class="py-10 px-5 text-center border-t border-white/10 mt-6 pb-20 sm:pb-12"
+      >
+        <p
+          class="font-heading text-base sm:text-lg text-champagne mb-1.5"
+          data-i18n="footerLine1"
+        >
+          Happy Sweet 24th Birthday ပါ ချစ်ရတဲ့ ဘေဘီလေး။
+        </p>
+        <p class="text-xs text-white/45" data-i18n="footerLine2">
+          ဘေဘီ့အတွက် ကို့နှလုံးသားအပြည့်နဲ့ ဖန်တီးပေးထားတာပါ 💝
+        </p>
+      </footer>
+    </main>
+
+    <!-- =====================================================================
+       UNFOLDING LOVE LETTER MODAL
+  ====================================================================== -->
+    <div
+      id="letterModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md transition-opacity duration-300 opacity-0"
+      aria-hidden="true"
+    >
+      <div
+        id="letterModalContent"
+        class="glass-card rounded-3xl max-w-xl w-full max-h-[85dvh] overflow-y-auto px-6 py-7 sm:p-10 relative transform scale-95 transition-transform duration-300"
+        style="
+          background: linear-gradient(
+            160deg,
+            rgba(38, 19, 54, 0.97) 0%,
+            rgba(16, 11, 28, 0.98) 100%
+          );
+        "
+      >
+        <!-- Close Button (>= 44px touch target) -->
+        <button
+          id="closeLetterBtn"
+          type="button"
+          aria-label="Close letter"
+          class="absolute top-4 right-4 w-11 h-11 rounded-full glass-pill flex items-center justify-center text-white/85 hover:text-white hover:bg-white/15 transition cursor-pointer text-lg"
+        >
+          ✕
+        </button>
+
+        <!-- Letter Header -->
+        <div class="flex items-center gap-3 mb-6 pr-10">
+          <div
+            class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 shadow-md"
+            style="background: linear-gradient(135deg, #ffd194, #ff7eb3)"
+          >
+            <span class="text-lg">💌</span>
+          </div>
+          <div>
+            <p class="text-xs text-champagne" data-i18n="modalBadge">
+              ဘေဘီ့အတွက် ကို့စာလေး
+            </p>
+            <p
+              class="font-heading text-base sm:text-lg font-bold text-white"
+              data-i18n="modalTitle"
+            >
+              ၂၄ နှစ်ပြည့် မွေးနေ့ဆုတောင်း
+            </p>
+          </div>
+        </div>
+
+        <!-- Letter Body (Populated cleanly by active language) -->
+        <div class="space-y-4 my-text text-sm sm:text-base text-white/85">
+          <p
+            class="font-heading text-lg sm:text-xl text-champagne font-semibold"
+            data-i18n="letterGreeting"
+          ></p>
+          <p data-i18n="letterP1"></p>
+          <p data-i18n="letterP2"></p>
+          <p data-i18n="letterP3"></p>
+          <p data-i18n="letterP4"></p>
+
+          <div class="pt-4 border-t border-white/10 mt-6">
+            <p
+              class="text-white/60 text-xs sm:text-sm"
+              data-i18n="letterClosing"
+            ></p>
+            <p
+              class="font-heading text-xl sm:text-2xl text-gradient font-semibold mt-1"
+              data-i18n="letterSignature"
+            ></p>
+          </div>
+        </div>
+
+        <div class="mt-8 text-center">
+          <button
+            id="closeLetterBottomBtn"
+            type="button"
+            class="btn-glow w-full sm:w-auto rounded-full px-7 py-3 text-sm font-semibold cursor-pointer"
+            data-i18n="letterCloseBtn"
+          >
+            ဆက်လက်ကြည့်ရှုမယ် ✨
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+       FLOATING CELEBRATION BUTTON (Bottom-Right)
+  ====================================================================== -->
+    <button
+      id="celebrateBtn"
+      type="button"
+      aria-label="Launch confetti and hearts"
+      class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-14 h-14 rounded-full btn-glow flex items-center justify-center text-2xl cursor-pointer hidden"
+      style="margin-bottom: env(safe-area-inset-bottom)"
+    >
+      🎉
+    </button>
+
+    <!-- =====================================================================
+       JAVASCRIPT: BILINGUAL ENGINE, WEB AUDIO, BOKEH STARS, CAKE, DECK & LETTER
+  ====================================================================== -->
+    <script>
+      (() => {
+        "use strict";
+
+        /* ===================================================================
+         CUSTOMIZE SECTION: EDIT HER NAME, DATE, SIGNATURE, LETTER & 24 REASONS
+         Change the Burmese (my) and English (en) values below anytime!
+      ==================================================================== */
+        const CUSTOMIZE = {
+          herName: {
+            my: "ဘေဘီလေး", // CUSTOMIZE: Her affectionate name in Burmese
+            en: "Baby", // CUSTOMIZE: Her affectionate name in English
+          },
+          date: {
+            my: "29 . 11 . 2026", // CUSTOMIZE: Birthday date badge
+            en: "29 . 11 . 2026",
+          },
+          yourSignature: {
+            my: "ဘေဘီ့ကို အများကြီးချစ်တဲ့ ကို 💝", // CUSTOMIZE: Your signature in Burmese
+            en: "Forever Yours, Loving You Always 💝", // CUSTOMIZE: Your signature in English
+          },
+        };
+
+        // CUSTOMIZE: 24 Authentic, Spoken-Burmese & English Reasons Why I Love You, Baby
+        // (Uses ဘေဘီ / Baby & ကို / ကို့, zero car references, includes Kalaw, Taunggyi tea shop & LDR)
+        const REASONS_I_LOVE_YOU = [
+          {
+            emoji: "✨",
+            my: "ဘေဘီတကယ်သဘောကျတဲ့ အကြောင်းလေးတွေ ပြောပြတဲ့အခါ မျက်လုံးလေးတွေ အရောင်တောက်လာတတ်တဲ့ ပုံစံလေးကို ကိုအရမ်းချစ်တယ်။",
+            en: "The way your eyes light up whenever you talk about something you genuinely love, Baby.",
+          },
+          {
+            emoji: "🍵",
+            my: "တောင်ကြီးမှာ ဘေဘီနဲ့အတူ လက်ဖက်ရည်ဆိုင်လေးထိုင်ပြီး စကားတွေအများကြီး ပြောရတာကို ကိုအရမ်းသဘောကျတယ်။",
+            en: "Sitting with you at tea shops in Taunggyi, sipping warm tea and talking for hours—my favorite kind of date.",
+          },
+          {
+            emoji: "🏔️",
+            my: "ကလောခရီးစဉ်တုန်းက အေးမြတဲ့ တောင်ပေါ်လေညင်းလေးအောက်မှာ ဘေဘီနဲ့အတူ လမ်းလျှောက်ခဲ့ရတာလေးကို ကိုဘယ်တော့မှ မမေ့ဘူး။",
+            en: "Walking side by side with you in the cool mountain breeze of Kalaw—a memory I will treasure forever.",
+          },
+          {
+            emoji: "📱",
+            my: "တစ်နှစ်ကျော် ဝေးနေရပေမယ့် ညဘက်တွေ Video Call လေးပြော၊ ဖုန်းလေးပြောရင်း အလွမ်းဖြေပေးတတ်တဲ့ ဘေဘီ့ကို ချစ်တယ်။",
+            en: "Even being over one year apart, our late-night video calls and chats always make my heart feel close to you.",
+          },
+          {
+            emoji: "😊",
+            my: "ဘေဘီ ရုတ်တရက် သဘောကျပြီး ဟန်မဆောင်ဘဲ ရယ်လိုက်တဲ့ ရယ်သံလေးကို ကြားရတိုင်း ကို့စိတ်ထဲ အရမ်းပျော်ရတယ်။",
+            en: "Your genuine, unfiltered laugh whenever something catches you by surprise—it instantly melts my heart.",
+          },
+          {
+            emoji: "💫",
+            my: "မိဘအပေါ် သိတတ်ပြီး ဂရုစိုက်တတ်တဲ့ သမီးလိမ္မာလေး ဖြစ်နေတဲ့ ဘေဘီ့ရဲ့ စိတ်ထားလေးကို ကိုအရမ်းလေးစားပြီး ချစ်တယ်။",
+            en: "How thoughtful and loving you are toward your parents—you have the sweetest, purest heart, Baby.",
+          },
+          {
+            emoji: "🤍",
+            my: "တခြားသူတွေ သတိမထားမိတတ်တဲ့ အသေးစိတ်လေးတွေကအစ ကို့ကို ဂရုစိုက်ပေးတတ်တဲ့ ဘေဘီ့ရဲ့ နူးညံ့မှုလေးကို ချစ်တယ်။",
+            en: "Your quiet kindness and the way you notice and care about all the little details.",
+          },
+          {
+            emoji: "💪",
+            my: "အဝေးမှာ နေနေရတဲ့ အချိန်တွေမှာတောင် စိတ်ရှည်ရှည်နဲ့ နားလည်ပေးပြီး ကို့ကို ဆက်ချစ်ပေးနေတဲ့ ဘေဘီ့ကို ကျေးဇူးတင်ပြီး ချစ်တယ်။",
+            en: "Your patience and strength through our long-distance days—never letting the miles weaken our love.",
+          },
+          {
+            emoji: "🫶",
+            my: "ဘယ်လောက်ပဲ ပင်ပန်းနေပါစေ ဘေဘီ့အသံလေး ကြားလိုက်ရရုံနဲ့ ကို့စိတ်တွေ အကုန်အေးချမ်းသွားတတ်လို့ ချစ်တယ်။",
+            en: "How just hearing your voice at the end of a long, tiring day instantly makes everything feel okay.",
+          },
+          {
+            emoji: "🌸",
+            my: "ဘေဘီ့အနားမှာ ရှိနေတဲ့သူတိုင်းကို နွေးထွေးမှုနဲ့ သက်သောင့်သက်သာ ဖြစ်စေတတ်တဲ့ ဘေဘီ့ရဲ့ ချစ်စရာအရှိန်အဝါလေးကို ချစ်တယ်။",
+            en: "How effortlessly you bring warmth and comfort to everyone around you, Baby.",
+          },
+          {
+            emoji: "💬",
+            my: "အလုပ်များနေတဲ့ နေ့လယ်ခင်းတွေမှာ ဘေဘီ့ဆီက မက်ဆေ့ချ်လေး တစ်စောင်ဝင်လာရုံနဲ့ ကို့မှာ ပြုံးမိသွားတတ်လို့ ချစ်တယ်။",
+            en: "Getting a random text from you in the middle of a busy day that immediately puts a smile on my face.",
+          },
+          {
+            emoji: "🏡",
+            my: "ဘယ်နေရာပဲ ရောက်နေနေ ဘေဘီရှိနေရင် ကို့အတွက်တော့ အနွေးထွေးဆုံး အိမ်လေးလို ခံစားရလို့ ချစ်တယ်။",
+            en: "The way you feel like home to me—no matter how far apart we are right now.",
+          },
+          {
+            emoji: "🍰",
+            my: "အစားအသောက်ကောင်းကောင်းလေးတွေ၊ မုန့်ချိုလေးတွေ တွေ့ရင် ကလေးလေးတစ်ယောက်လို ပျော်တတ်တဲ့ ဘေဘီ့ပုံစံလေးက အရမ်းချစ်ဖို့ကောင်းလို့။",
+            en: "Your adorable excitement over tasty snacks and sweet treats—it always makes me smile.",
+          },
+          {
+            emoji: "🌷",
+            my: "ဟန်ဆောင်မှုမရှိဘဲ ကို့ရှေ့မှာ ပွင့်ပွင့်လင်းလင်းနဲ့ စစ်မှန်စွာ နေပေးတတ်တဲ့ ဘေဘီ့ကို အရမ်းမြတ်နိုးတယ်။",
+            en: "How real and honest you are with me—with you, Baby, I can always just be myself.",
+          },
+          {
+            emoji: "🌅",
+            my: "တောင်ကြီးနဲ့ ကလောမှာ အတူရှိခဲ့တုန်းကလို ရိုးရှင်းတဲ့ နေ့ရက်လေးတွေကို တန်ဖိုးထားတတ်အောင် သတိပေးတတ်လို့ ချစ်တယ်။",
+            en: "How you make even the simplest moments—like a quiet tea shop table or a cool breeze—feel magical.",
+          },
+          {
+            emoji: "🔥",
+            my: "ဘေဘီ့ရဲ့ အိပ်မက်တွေနဲ့ ဖြစ်ချင်တဲ့ ဆန္ဒတွေအတွက် အမြဲကြိုးစားနေတတ်တာကို ကြည့်ရတာ ကိုအရမ်းဂုဏ်ယူမိလို့ ချစ်တယ်။",
+            en: "How proud I am watching you work hard and chase everything you dream of.",
+          },
+          {
+            emoji: "🧭",
+            my: "ဘေဘီနဲ့အတူ ရှိနေရတာက ကို့ကို ပိုပြီးစိတ်ရှည်တတ်အောင်၊ ပိုပြီးကောင်းတဲ့ လူတစ်ယောက်ဖြစ်လာအောင် တွန်းအားပေးနေလို့ ချစ်တယ်။",
+            en: "How loving you inspires me every day to become a kinder, more patient, and better man for you.",
+          },
+          {
+            emoji: "📸",
+            my: "တို့နှစ်ယောက်ရဲ့ အမှတ်တရလေးတွေ မပျောက်သွားအောင် ဓာတ်ပုံလေးတွေနဲ့ သိမ်းထားတတ်တဲ့ ဘေဘီ့အကျင့်လေးကို ချစ်တယ်။",
+            en: "The way you save our little photos and memories so we can look back on them whenever we miss each other.",
+          },
+          {
+            emoji: "🌧️",
+            my: "ဘာမှအထူးတလည် မလုပ်ရဘဲ ဘေဘီနဲ့အတူ အေးအေးဆေးဆေး စကားထိုင်ပြောနေရတာလေးကအစ ပျော်စရာကောင်းနေလို့ ချစ်တယ်။",
+            en: "How even doing nothing at all feels like the best time in the world as long as I am talking with you.",
+          },
+          {
+            emoji: "😆",
+            my: "ကိုနဲ့ ဘေဘီ နှစ်ယောက်တည်း နားလည်တဲ့ ဟာသလေးတွေ၊ စနောက်စရာလေးတွေ အများကြီး ရှိနေတာကို သဘောကျတယ်။",
+            en: "All our silly inside jokes and playful teasing that only the two of us understand.",
+          },
+          {
+            emoji: "🩺",
+            my: "ကို့ရဲ့ ကျန်းမာရေး၊ အစားအသောက်ကအစ အမြဲသတိတရ မေးမြန်းပြီး စိတ်ပူပေးတတ်တဲ့ ဘေဘီ့မေတ္တာကို အရမ်းတန်ဖိုးထားတယ်။",
+            en: "How you always check in on whether I have eaten and remind me to take care of myself.",
+          },
+          {
+            emoji: "🗓️",
+            my: "ပြန်တွေ့ရမယ့် နေ့လေးကို တွေးလိုက်တိုင်း ကို့ရင်ထဲမှာ ပျော်ရွှင်ပြီး အားအင်တွေ အပြည့်ဖြစ်သွားတတ်လို့ ချစ်တယ်။",
+            en: "How counting down the days until I can finally see you again keeps me smiling through every week.",
+          },
+          {
+            emoji: "🥂",
+            my: "နောက်တစ်ခါ ပြန်ဆုံကြရင် ကလောလို ခရီးတွေ၊ လက်ဖက်ရည်ဆိုင် Date လေးတွေ အများကြီး ထပ်သွားရဦးမှာမို့ အရမ်းရင်ခုန်နေမိတယ်။",
+            en: "How excited I am for all the future trips, tea shop dates, and birthdays we still get to share together.",
+          },
+          {
+            emoji: "👑",
+            my: "ဘာအကြောင်းပြချက်မှ မလိုဘဲ ဘေဘီဟာ ကို့ရဲ့ ဘေဘီလေး ဖြစ်နေပေးလို့—ကို့ဘဝထဲမှာ အစားထိုးလို့မရတဲ့ တစ်ဦးတည်းသောသူမို့ အများကြီးချစ်တယ် 💝။",
+            en: "Simply for being you, Baby—24 years of the most irreplaceable person in my life. I love you so much 💝.",
+          },
+        ];
+
+        // Complete Bilingual Dictionary (Spoken Burmese + Warm English)
+        const TRANSLATIONS = {
+          my: {
+            pageTitle: `Happy 24th Birthday ဘေဘီလေး ✨ | ${CUSTOMIZE.date.my}`,
+            introDate: CUSTOMIZE.date.my,
+            introTitle: "ဘေဘီ့အတွက် ကို့ဆီက လက်ဆောင်လေးတစ်ခုရှိတယ်...",
+            introSubtitle:
+              "ဖုန်းအသံလေး နည်းနည်းဖွင့်ထားပြီး ဘေဘီ့အတွက် ကိုသီးသန့်လုပ်ပေးထားတဲ့ ၂၄ နှစ်ပြည့် Surprise လေးကို ဖွင့်ကြည့်လိုက်ပါဦးနော်။",
+            introBtn: "ကို့ရဲ့ Surprise လေး ဖွင့်ကြည့်မယ်",
+            heroBadgeTop: "Sweet",
+            heroNumber24: "24",
+            heroDateBadge: CUSTOMIZE.date.my,
+            heroHeadline: "Happy 24th Birthday ပါ",
+            herName: CUSTOMIZE.herName.my,
+            heroSubtitle:
+              "တစ်နှစ်ကျော် ဝေးနေပေမယ့် ကို့နှလုံးသားက ဘေဘီ့အနားမှာပဲ အမြဲရှိတယ်နော် 💖။ ဒီနေ့လေးက ဘေဘီ့အတွက် အပျော်ဆုံးနဲ့ အလှဆုံး ၂၄ နှစ်ပြည့် မွေးနေ့လေး ဖြစ်ပါစေ။",
+            heroCtaCake: "မွေးနေ့ကိတ်မုန့် မှုတ်မယ်",
+            heroCtaReasons: "ဘေဘီ့ကို ချစ်ရတဲ့ အကြောင်း ၂၄ ခု",
+            scrollHint: "အောက်ကို ဆက်ဆွဲကြည့်ပါဦး ဘေဘီ",
+            cakeEyebrow: "မျက်လုံးလေးမှိတ်ပြီး ဆုတောင်းလိုက်နော် ဘေဘီ",
+            cakeTitle: "ဘေဘီ့အတွက် ၂၄ နှစ်ပြည့် မွေးနေ့ကိတ်မုန့်",
+            cakePromptLit:
+              "ဖယောင်းတိုင်တစ်တိုင်ချင်းစီကို နှိပ်ပြီး မှုတ်လို့ရသလို အောက်ကခလုတ်လေးနှိပ်ပြီး အားလုံးတစ်ပြိုင်တည်း မှုတ်လိုက်လည်း ရတယ်နော် ဘေဘီ။",
+            cakePromptBlown:
+              "ဘေဘီ ဆုတောင်းထားတာလေး ပြည့်စုံဖို့ ရင်ထဲမှာ လျှို့ဝှက်သိမ်းထားလိုက်နော် 💫",
+            cakeWishMessage:
+              "✨ ဘေဘီ ဆုတောင်းလိုက်သမျှ အကုန်လုံး ပြည့်ဝပါစေနော်။ အဝေးကနေပဲ ဖြစ်ဖြစ် ကိုက ဘေဘီ့ဘေးမှာ အမြဲရှိနေပေးမယ် 💝 ✨",
+            cakeBlowBtn: "ဖယောင်းတိုင်အားလုံး မှုတ်ပြီး ဆုတောင်းမယ်",
+            cakeRelightBtn: "ဖယောင်းတိုင် ပြန်ထွန်းမယ်",
+            reasonsEyebrow:
+              "ဘေဘီ့အသက် တစ်နှစ်ချင်းစီအတွက် ကို့ရင်ထဲက စကားလေးတွေ",
+            reasonsTitle: "ဘေဘီ့ကို ကိုချစ်ရတဲ့ အကြောင်း ၂၄ ခု",
+            reasonsSwipeHint:
+              "← ဘယ်ညာ ပွတ်ဆွဲပြီး ဖတ်လို့ရသလို အောက်ကခလုတ်လေးတွေလည်း နှိပ်ကြည့်နော် →",
+            btnPrev: "ရှေ့တစ်ခု",
+            btnRandom: "ကျပန်းရွေးမယ်",
+            btnNext: "နောက်တစ်ခု",
+            memoriesEyebrow: "ကိုနဲ့ ဘေဘီရဲ့ အမှတ်တရလေးတွေ",
+            memoriesTitle: "ဘယ်တော့မှ မမေ့နိုင်တဲ့ အချိန်လေးတွေ",
+            memoriesSubtitle:
+              "ဘေဘီနဲ့အတူ ရှိခဲ့တဲ့ နေ့ရက်တိုင်းက ကို့အတွက် အပျော်ဆုံးနဲ့ အလွမ်းဆုံး အမှတ်တရလေးတွေပါပဲ။",
+            mem1Tag: "အမှတ်တရ ၀၁",
+            mem1Date: "ကလော • တောင်ပေါ်လေညင်းလေး",
+            mem1Title: "ကလောခရီးစဉ်လေး",
+            mem1Desc:
+              "ကလောရဲ့ အေးမြတဲ့ လေညင်းလေးအောက်မှာ ဘေဘီနဲ့အတူ လမ်းလျှောက်ရင်း ပျော်ခဲ့ရတဲ့ ခရီးစဉ်လေးက ကို့အတွက် ဘယ်တော့မှ မမေ့နိုင်တဲ့ အမှတ်တရပါပဲ။",
+            mem2Tag: "အမှတ်တရ ၀၂",
+            mem2Date: "တောင်ကြီး • လက်ဖက်ရည်နွေးနွေးလေး",
+            mem2Title: "တောင်ကြီး လက်ဖက်ရည်ဆိုင်လေးတွေ",
+            mem2Desc:
+              "တောင်ကြီးမှာ အတူရှိတုန်းက လက်ဖက်ရည်ဆိုင်လေးထိုင်ပြီး လက်ဖက်ရည်နွေးနွေးလေးသောက်ရင်း စကားတွေအများကြီးပြောပြီး ရယ်မောခဲ့ကြတာလေးတွေကို အရမ်းသတိရတယ်။",
+            mem3Tag: "အမှတ်တရ ၀၃",
+            mem3Date: "အဝေးကနေ ချစ်နေရတဲ့ နေ့ရက်များ",
+            mem3Title: "တစ်နှစ်ကျော် ဝေးနေရတဲ့ အလွမ်းတွေ",
+            mem3Desc:
+              "တစ်နှစ်ကျော် ဝေးနေရလို့ လူချင်းမတွေ့ရသေးပေမယ့် Video Call လေးတွေ၊ ညဘက်စကားပြောဖြစ်တာလေးတွေနဲ့ ပြန်တွေ့မယ့်ရက်ကို ကိုအမြဲ ရေတွက်နေတယ်နော် ဘေဘီ။",
+            mem4Tag: "အမှတ်တရ ၀၄",
+            mem4Date: "အသက် ၂၄ နှစ်မှ နောင်နှစ်ပေါင်းများစွာဆီသို့",
+            mem4Title: "နောင်နှစ်ပေါင်းများစွာ အတူတူ",
+            mem4Desc:
+              "ဒီနှစ်မွေးနေ့မှာ အနားမှာ မရှိပေးနိုင်သေးပေမယ့် နောင်လာမယ့် မွေးနေ့တိုင်းနဲ့ ခရီးတွေအများကြီးကို ဘေဘီနဲ့အတူတူ ဖြတ်သန်းသွားမယ်နော်။",
+            letterEyebrow: "ကို့ရင်ထဲက မွေးနေ့ဆုတောင်းလေး",
+            letterTitle: "ဘေဘီ့အတွက် မွေးနေ့စာလွှာ",
+            envelopeTitle: "ဘေဘီတစ်ယောက်တည်း ဖတ်ဖို့",
+            envelopeSubtitle:
+              "၂၄ နှစ်ပြည့် မွေးနေ့လေးမှာ ဘေဘီ့အတွက် ကိုယ်တိုင်ရေးပေးထားတဲ့ မွေးနေ့ဆုတောင်းစာလေးပါ။",
+            envelopeBtn: "စာအိတ်လေး ဖွင့်ဖတ်မယ်",
+            modalBadge: "ဘေဘီ့အတွက် ကို့စာလေး",
+            modalTitle: "၂၄ နှစ်ပြည့် မွေးနေ့ဆုတောင်း",
+            // EXACT USER BIRTHDAY WISH (BURMESE)
+            letterGreeting:
+              "Happy Sweet 24 th Birthday ပါ ချစ်ရတဲ့Babyလေးရေ🎉🎊💖💖🙆‍♂️",
+            letterP1:
+              "ခုမွေးနေ့လေးကနေ စပြီးတော့ နောင်နှစ်ပေါင်းများစွာတိုင်အောင် အသက်ရှည် ကျန်းမာပြီး စိတ်ချမ်းချမ်းသာသာပျော်ပျော်ရွှင်ရွှင်နဲ့ ချစ်ရတဲ့ သူတွေ ရယ် ကိုနဲ့ရော ဖြတ်သန်းသွားနိုင်ပါစေလို့ ဆုတောင်းပေးလိုက်ပါတယ် 🙏💝🙆‍♂️။",
+            letterP2:
+              "ဖြစ်ချင်တဲ့ဆန္ဒတွေလည်းပြည့်ဝပါစေ☄။ ဘာပဲလုပ်လုပ် အဆင်ပြေပြေ ချောချောမွေ့မွေ့ ဖြစ်ပါစေ။ မိဘအပေါ်သိတတ်ပြီး အများအကျိုးကို ဆောင်ရွက်နိုင်တဲ့ သမီးလိမ္မာလေး ဖြစ်ပါစေ💫။",
+            letterP3:
+              "မွေးနေ့လေးမှာအတူတူရှိချင်ပေမယ့် မရှိပေးနိုင်သေးတဲ့အတွက် ခွင့်လွှတ်ပါ။ ကျန်းမာရေး၊ အသွားအလာ၊ အစားအသောက် အစစ အရာရာ ဂရုစိုက်ပေးပါ။",
+            letterP4:
+              "ကို့ကိုလည်း အချစ်တွေမလျော့ပဲ ဆက်ချစ်ပေးပါဦးနော်😚😚။ များကြီးချစ်တယ် ဘေဘီ့ကို💝💝😚😚😚။",
+            letterClosing: "အဝေးကနေ အမြဲသတိရနေတဲ့၊",
+            letterSignature: CUSTOMIZE.yourSignature.my,
+            letterCloseBtn: "ဆက်ကြည့်မယ်နော် ✨",
+            footerLine1: "Happy Sweet 24th Birthday ပါ ချစ်ရတဲ့ ဘေဘီလေး။",
+            footerLine2:
+              "ဘေဘီ့အတွက် ကို့နှလုံးသားအပြည့်နဲ့ ဖန်တီးပေးထားတာပါ 💝",
+          },
+          en: {
+            pageTitle: `Happy 24th Birthday, ${CUSTOMIZE.herName.en} ✨ | ${CUSTOMIZE.date.en}`,
+            introDate: CUSTOMIZE.date.en,
+            introTitle: "I have a little birthday surprise for you, Baby...",
+            introSubtitle:
+              "Turn your volume up just a little and tap below to open the 24th birthday surprise I made just for you.",
+            introBtn: "Tap to Open Your Surprise",
+            heroBadgeTop: "Sweet",
+            heroNumber24: "24",
+            heroDateBadge: CUSTOMIZE.date.en,
+            heroHeadline: "Happy 24th Birthday,",
+            herName: CUSTOMIZE.herName.en,
+            heroSubtitle:
+              "Even though we have been miles apart for over one year, my heart is always right beside you, Baby 💖. Wishing you the happiest and sweetest 24th birthday.",
+            heroCtaCake: "Make a Wish",
+            heroCtaReasons: "24 Reasons I Love You, Baby",
+            scrollHint: "Scroll down to explore, Baby",
+            cakeEyebrow: "Close Your Eyes & Make a Wish, Baby",
+            cakeTitle: "Blow Out Your 24 Candles",
+            cakePromptLit:
+              "Tap each candle one by one to blow it out, or press the button below to blow them all out at once.",
+            cakePromptBlown:
+              "Keep your wish a secret in your heart so it comes true, Baby! 💫",
+            cakeWishMessage:
+              "✨ May every wish you just made come true, Baby. Even from afar, I am always right here by your side 💝 ✨",
+            cakeBlowBtn: "Blow Out All Candles & Make a Wish",
+            cakeRelightBtn: "Relight Candles",
+            reasonsEyebrow: "One for Every Year of You, Baby",
+            reasonsTitle: "24 Reasons Why I Love You, Baby",
+            reasonsSwipeHint:
+              "← Swipe left or right, or tap the buttons below →",
+            btnPrev: "Prev",
+            btnRandom: "Surprise Me",
+            btnNext: "Next",
+            memoriesEyebrow: "Snapshots of Us",
+            memoriesTitle: "My Favorite Memories With You",
+            memoriesSubtitle:
+              "Every single day we spent together is a memory I hold close—especially while missing you from afar.",
+            mem1Tag: "Memory 01",
+            mem1Date: "Kalaw • Cool Mountain Breeze",
+            mem1Title: "Our Kalaw Trip",
+            mem1Desc:
+              "Walking together through the cool mountain air in Kalaw—one of the happiest and most unforgettable trips of my life, Baby.",
+            mem2Tag: "Memory 02",
+            mem2Date: "Taunggyi • Warm Cups of Tea",
+            mem2Title: "Taunggyi Tea Shop Dates",
+            mem2Desc:
+              "Sitting across from you at tea shops in Taunggyi, sipping warm tea, chatting about everything, and laughing together—I miss those days so much.",
+            mem3Tag: "Memory 03",
+            mem3Date: "Over one year of LDR",
+            mem3Title: "Miles Apart, Hearts Together",
+            mem3Desc:
+              "Being far apart for over one year isn’t easy, but our late-night video calls and chats keep my heart full as I count down the days until I see you again.",
+            mem4Tag: "Memory 04",
+            mem4Date: "From 24 to Forever",
+            mem4Title: "To Many More Years Together",
+            mem4Desc:
+              "I’m sorry I can’t be beside you on this birthday, Baby, but I promise we have so many more birthdays and adventures waiting for us together.",
+            letterEyebrow: "From My Heart to Yours",
+            letterTitle: "My Birthday Letter for You",
+            envelopeTitle: "For You Only, Baby",
+            envelopeSubtitle:
+              "I wrote my birthday wish straight from my heart for your sweet 24th.",
+            envelopeBtn: "Tap to Open My Letter",
+            modalBadge: "A Note For You, Baby",
+            modalTitle: "Happy Sweet 24th Birthday",
+            // FAITHFUL ENGLISH TRANSLATION OF USER'S EXACT BIRTHDAY WISH
+            letterGreeting:
+              "Happy Sweet 24th Birthday, my dearest Baby 🎉🎊💖💖🙆‍♂️",
+            letterP1:
+              "Starting from this birthday and for many, many years to come, I pray that you are blessed with a long, healthy life, peace of mind, and endless happiness—spending every year surrounded by the people you love and right here with me too 🙏💝🙆‍♂️.",
+            letterP2:
+              "May all your dreams and wishes come true ☄. May everything you do go smoothly and turn out wonderfully. And may you always be a thoughtful, caring daughter to your parents and a blessing to everyone around you 💫.",
+            letterP3:
+              "Please forgive me for not being able to be there right beside you on your birthday yet, Baby. Please take good care of your health, your meals, your travels, and everything you do.",
+            letterP4:
+              "Please keep loving me just as much without ever letting your love fade, okay? 😚😚 I love you so, so much, Baby 💝💝😚😚😚.",
+            letterClosing: "Missing you deeply from afar,",
+            letterSignature: CUSTOMIZE.yourSignature.en,
+            letterCloseBtn: "Keep Exploring ✨",
+            footerLine1: "Happy Sweet 24th Birthday, my dearest Baby.",
+            footerLine2: "Made with all my heart just for you 💝",
+          },
+        };
+
+        /* ===================================================================
+         STATE & HELPERS
+      ==================================================================== */
+        let currentLang = "my"; // Default to Burmese (my)
+        let currentReasonIndex = 0;
+        const candleStates = [true, true, true, true]; // 4 tappable candles
+
+        const MYANMAR_DIGITS = [
+          "၀",
+          "၁",
+          "၂",
+          "၃",
+          "၄",
+          "၅",
+          "၆",
+          "၇",
+          "၈",
+          "၉",
+        ];
+        function toMyanmarDigits(num) {
+          return String(num).replace(/\d/g, (d) => MYANMAR_DIGITS[Number(d)]);
+        }
+
+        function formatNumber(num) {
+          return currentLang === "my" ? toMyanmarDigits(num) : String(num);
+        }
+
+        /* ===================================================================
+         1. BILINGUAL SWITCHING ENGINE (INSTANT LIVE UPDATE)
+      ==================================================================== */
+        const langMyBtn = document.getElementById("langMyBtn");
+        const langEnBtn = document.getElementById("langEnBtn");
+        const herNameDisplay = document.getElementById("herNameDisplay");
+        const heroNumber24 = document.getElementById("heroNumber24");
+
+        function applyLanguage(lang) {
+          currentLang = lang;
+          const t = TRANSLATIONS[lang];
+
+          document.documentElement.lang = lang;
+          document.body.classList.toggle("lang-my", lang === "my");
+          document.body.classList.toggle("lang-en", lang === "en");
+          document.title = t.pageTitle;
+
+          langMyBtn.classList.toggle("active", lang === "my");
+          langEnBtn.classList.toggle("active", lang === "en");
+
+          // Update all [data-i18n] elements
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.getAttribute("data-i18n");
+            if (t[key] !== undefined) {
+              el.textContent = t[key];
+            }
+          });
+
+          // Special dynamic elements
+          if (herNameDisplay) herNameDisplay.textContent = t.herName;
+          if (heroNumber24) heroNumber24.textContent = t.heroNumber24;
+
+          // Refresh cake status & current reason card in the active language
+          updateCakeUI(false);
+          renderReason(currentReasonIndex, null);
+        }
+
+        langMyBtn.addEventListener("click", () => applyLanguage("my"));
+        langEnBtn.addEventListener("click", () => applyLanguage("en"));
+
+        /* ===================================================================
+         2. WEB AUDIO API: GENTLE MUSIC-BOX "HAPPY BIRTHDAY" MELODY
+      ==================================================================== */
+        let audioCtx = null;
+        let isMuted = false;
+        let melodyTimer = null;
+        let isPlayingMelody = false;
+
+        const NOTES = {
+          G4: 392.0,
+          A4: 440.0,
+          B4: 493.88,
+          C5: 523.25,
+          D5: 587.33,
+          E5: 659.25,
+          F5: 698.46,
+          G5: 783.99,
+        };
+
+        const HAPPY_BIRTHDAY_MELODY = [
+          ["G4", 0.75],
+          ["G4", 0.25],
+          ["A4", 1],
+          ["G4", 1],
+          ["C5", 1],
+          ["B4", 2],
+          ["G4", 0.75],
+          ["G4", 0.25],
+          ["A4", 1],
+          ["G4", 1],
+          ["D5", 1],
+          ["C5", 2],
+          ["G4", 0.75],
+          ["G4", 0.25],
+          ["G5", 1],
+          ["E5", 1],
+          ["C5", 1],
+          ["B4", 1],
+          ["A4", 1.5],
+          ["F5", 0.75],
+          ["F5", 0.25],
+          ["E5", 1],
+          ["C5", 1],
+          ["D5", 1],
+          ["C5", 2.5],
+        ];
+
+        function ensureAudioContext() {
+          try {
+            if (!audioCtx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              audioCtx = new AudioCtx();
+            }
+            if (audioCtx.state === "suspended") {
+              audioCtx.resume();
+            }
+          } catch (err) {
+            console.warn("Web Audio API unavailable:", err);
+          }
+        }
+
+        function playMusicBoxNote(freq, startTime, duration) {
+          if (!audioCtx || isMuted) return;
+          const osc = audioCtx.createOscillator();
+          const overtone = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const overtoneGain = audioCtx.createGain();
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, startTime);
+          overtone.type = "triangle";
+          overtone.frequency.setValueAtTime(freq * 2, startTime);
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(0.11, startTime + 0.025);
+          gain.gain.exponentialRampToValueAtTime(
+            0.0008,
+            startTime + duration + 0.55,
+          );
+
+          overtoneGain.gain.setValueAtTime(0.0001, startTime);
+          overtoneGain.gain.linearRampToValueAtTime(0.024, startTime + 0.015);
+          overtoneGain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            startTime + duration * 0.6,
+          );
+
+          osc.connect(gain);
+          overtone.connect(overtoneGain);
+          overtoneGain.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(startTime);
+          overtone.start(startTime);
+          osc.stop(startTime + duration + 0.6);
+          overtone.stop(startTime + duration + 0.6);
+        }
+
+        function playBirthdayMelody() {
+          ensureAudioContext();
+          if (!audioCtx || isMuted) return;
+
+          clearTimeout(melodyTimer);
+          isPlayingMelody = true;
+
+          const beatSeconds = 0.44;
+          let offset = 0.08;
+          const now = audioCtx.currentTime;
+
+          HAPPY_BIRTHDAY_MELODY.forEach(([note, beats]) => {
+            const dur = beats * beatSeconds;
+            playMusicBoxNote(NOTES[note], now + offset, dur);
+            offset += dur;
+          });
+
+          melodyTimer = setTimeout(
+            () => {
+              isPlayingMelody = false;
+              if (!isMuted) playBirthdayMelody();
+            },
+            (offset + 4.5) * 1000,
+          );
+        }
+
+        function playMagicalChime() {
+          ensureAudioContext();
+          if (!audioCtx || isMuted) return;
+          const now = audioCtx.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            playMusicBoxNote(f, now + idx * 0.065, 0.38);
+          });
+        }
+
+        const audioToggleBtn = document.getElementById("audioToggleBtn");
+        const audioIcon = document.getElementById("audioIcon");
+
+        audioToggleBtn.addEventListener("click", () => {
+          isMuted = !isMuted;
+          if (isMuted) {
+            clearTimeout(melodyTimer);
+            isPlayingMelody = false;
+            if (audioCtx && audioCtx.state === "running") audioCtx.suspend();
+            audioIcon.textContent = "🔇";
+          } else {
+            ensureAudioContext();
+            audioIcon.textContent = "🎵";
+            if (!isPlayingMelody) playBirthdayMelody();
+          }
+        });
+
+        /* ===================================================================
+         3. BOKEH & STARLIGHT CANVAS BACKGROUND
+      ==================================================================== */
+        const starCanvas = document.getElementById("starCanvas");
+        const starCtx = starCanvas.getContext("2d");
+        let stars = [];
+
+        function resizeStarCanvas() {
+          starCanvas.width = window.innerWidth;
+          starCanvas.height = window.innerHeight;
+          const count = Math.min(
+            115,
+            Math.floor((window.innerWidth * window.innerHeight) / 10000),
+          );
+          stars = Array.from({ length: count }, () => {
+            const isBokeh = Math.random() > 0.84;
+            return {
+              x: Math.random() * starCanvas.width,
+              y: Math.random() * starCanvas.height,
+              r: isBokeh ? Math.random() * 6 + 3 : Math.random() * 1.5 + 0.4,
+              alpha: isBokeh
+                ? Math.random() * 0.14 + 0.05
+                : Math.random() * 0.7 + 0.2,
+              speed: Math.random() * 0.015 + 0.005,
+              driftY: isBokeh ? -(Math.random() * 0.18 + 0.06) : 0,
+              phase: Math.random() * Math.PI * 2,
+              tint:
+                Math.random() > 0.65
+                  ? "#ffd194"
+                  : Math.random() > 0.35
+                    ? "#ff9ec4"
+                    : "#ffffff",
+            };
+          });
+        }
+
+        function animateStars(time) {
+          starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            if (s.driftY) {
+              s.y += s.driftY;
+              if (s.y < -15) s.y = starCanvas.height + 15;
+            }
+            const twinkle =
+              0.4 +
+              0.6 * Math.abs(Math.sin(time * 0.001 * (s.speed * 55) + s.phase));
+            starCtx.globalAlpha = s.alpha * twinkle;
+            starCtx.fillStyle = s.tint;
+            starCtx.beginPath();
+            starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            starCtx.fill();
+          }
+          starCtx.globalAlpha = 1;
+          requestAnimationFrame(animateStars);
+        }
+
+        /* ===================================================================
+         4. CONFETTI & FIREWORKS CANVAS ENGINE
+      ==================================================================== */
+        const confettiCanvas = document.getElementById("confettiCanvas");
+        const confettiCtx = confettiCanvas.getContext("2d");
+        let particles = [];
+        let confettiAnimating = false;
+        const PALETTE = [
+          "#ff7eb3",
+          "#ffd194",
+          "#ff9ec4",
+          "#fde2e4",
+          "#d8b4fe",
+          "#ffffff",
+        ];
+
+        function resizeConfettiCanvas() {
+          confettiCanvas.width = window.innerWidth;
+          confettiCanvas.height = window.innerHeight;
+        }
+
+        function launchConfetti(originX, originY, count = 80, spread = 12) {
+          const cx = originX ?? window.innerWidth / 2;
+          const cy = originY ?? window.innerHeight * 0.45;
+
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = (Math.random() * 0.75 + 0.25) * spread;
+            particles.push({
+              x: cx,
+              y: cy,
+              vx: Math.cos(angle) * velocity,
+              vy: Math.sin(angle) * velocity - 3.4,
+              size: Math.random() * 7 + 4,
+              color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+              rotation: Math.random() * Math.PI * 2,
+              rotationSpeed: (Math.random() - 0.5) * 0.22,
+              gravity: 0.16,
+              drag: 0.985,
+              alpha: 1,
+              shape: Math.random() > 0.35 ? "rect" : "circle",
+            });
+          }
+
+          if (!confettiAnimating) {
+            confettiAnimating = true;
+            requestAnimationFrame(updateConfetti);
+          }
+        }
+
+        function launchFireworksShow() {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          launchConfetti(w * 0.25, h * 0.35, 60, 11);
+          setTimeout(() => launchConfetti(w * 0.75, h * 0.32, 60, 11), 240);
+          setTimeout(() => launchConfetti(w * 0.5, h * 0.26, 85, 13), 500);
+        }
+
+        function updateConfetti() {
+          confettiCtx.clearRect(
+            0,
+            0,
+            confettiCanvas.width,
+            confettiCanvas.height,
+          );
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.vx *= p.drag;
+            p.vy = p.vy * p.drag + p.gravity;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rotation += p.rotationSpeed;
+            p.alpha -= 0.0085;
+
+            if (p.alpha <= 0 || p.y > confettiCanvas.height + 30) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            confettiCtx.save();
+            confettiCtx.globalAlpha = Math.max(0, p.alpha);
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.rotation);
+            confettiCtx.fillStyle = p.color;
+
+            if (p.shape === "rect") {
+              confettiCtx.fillRect(
+                -p.size / 2,
+                -p.size / 3,
+                p.size,
+                p.size * 0.6,
+              );
+            } else {
+              confettiCtx.beginPath();
+              confettiCtx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+              confettiCtx.fill();
+            }
+            confettiCtx.restore();
+          }
+
+          if (particles.length > 0) {
+            requestAnimationFrame(updateConfetti);
+          } else {
+            confettiAnimating = false;
+          }
+        }
+
+        /* ===================================================================
+         5. GRAND REVEAL INTRO TRANSITION
+      ==================================================================== */
+        const introOverlay = document.getElementById("introOverlay");
+        const openGiftBtn = document.getElementById("openGiftBtn");
+        const mainContent = document.getElementById("mainContent");
+        const celebrateBtn = document.getElementById("celebrateBtn");
+
+        openGiftBtn.addEventListener("click", () => {
+          if (!isMuted) playBirthdayMelody();
+          launchConfetti(
+            window.innerWidth / 2,
+            window.innerHeight / 2,
+            100,
+            14,
+          );
+
+          introOverlay.classList.add(
+            "opacity-0",
+            "scale-105",
+            "pointer-events-none",
+          );
+          mainContent.classList.remove("opacity-0", "pointer-events-none");
+          celebrateBtn.classList.remove("hidden");
+
+          setTimeout(() => {
+            introOverlay.style.display = "none";
+          }, 750);
+        });
+
+        /* ===================================================================
+         6. INTERACTIVE CAKE (INDIVIDUAL CANDLE TAPS + BLOW ALL + RELIGHT)
+      ==================================================================== */
+        const blowCandlesBtn = document.getElementById("blowCandlesBtn");
+        const relightCandlesBtn = document.getElementById("relightCandlesBtn");
+        const candleGlowHalo = document.getElementById("candleGlowHalo");
+        const wishMessageBox = document.getElementById("wishMessageBox");
+        const cakePrompt = document.getElementById("cakePrompt");
+        const candlesStatusText = document.getElementById("candlesStatusText");
+
+        function extinguishSingleCandle(idx) {
+          if (!candleStates[idx]) return;
+          candleStates[idx] = false;
+
+          const flame = document.getElementById(`flame-${idx}`);
+          const smoke = document.getElementById(`smoke-${idx}`);
+          if (flame) flame.classList.add("extinguished");
+          if (smoke) {
+            smoke.classList.remove("active");
+            void smoke.offsetWidth;
+            smoke.classList.add("active");
+          }
+
+          playMagicalChime();
+          updateCakeUI(true);
+        }
+
+        function updateCakeUI(triggerCelebrationIfAllOut) {
+          const litCount = candleStates.filter(Boolean).length;
+          const total = candleStates.length;
+          const t = TRANSLATIONS[currentLang];
+
+          candleGlowHalo.style.opacity = String(litCount / total);
+
+          if (litCount > 0) {
+            candlesStatusText.textContent =
+              currentLang === "my"
+                ? `မီးထွန်းထားသော ဖယောင်းတိုင် ${toMyanmarDigits(litCount)} / ${toMyanmarDigits(total)}`
+                : `${litCount} of ${total} candles lit`;
+            wishMessageBox.classList.add("hidden");
+            blowCandlesBtn.classList.remove("hidden");
+            relightCandlesBtn.classList.add("hidden");
+            cakePrompt.textContent = t.cakePromptLit;
+          } else {
+            candlesStatusText.textContent =
+              currentLang === "my"
+                ? "ဖယောင်းတိုင်အားလုံး မှုတ်ပြီးပါပြီ ✨"
+                : "All candles blown out ✨";
+            wishMessageBox.classList.remove("hidden");
+            blowCandlesBtn.classList.add("hidden");
+            relightCandlesBtn.classList.remove("hidden");
+            cakePrompt.textContent = t.cakePromptBlown;
+
+            if (triggerCelebrationIfAllOut) {
+              launchFireworksShow();
+            }
+          }
+        }
+
+        document.querySelectorAll(".candle-hit").forEach((candleEl) => {
+          const idx = Number(candleEl.getAttribute("data-candle-index"));
+          candleEl.addEventListener("click", () => extinguishSingleCandle(idx));
+          candleEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              extinguishSingleCandle(idx);
+            }
+          });
+        });
+
+        blowCandlesBtn.addEventListener("click", () => {
+          let hadLit = false;
+          candleStates.forEach((isLit, idx) => {
+            if (isLit) {
+              hadLit = true;
+              candleStates[idx] = false;
+              const flame = document.getElementById(`flame-${idx}`);
+              const smoke = document.getElementById(`smoke-${idx}`);
+              if (flame) flame.classList.add("extinguished");
+              if (smoke) {
+                smoke.classList.remove("active");
+                void smoke.offsetWidth;
+                smoke.classList.add("active");
+              }
+            }
+          });
+          if (hadLit) {
+            playMagicalChime();
+            updateCakeUI(true);
+          }
+        });
+
+        relightCandlesBtn.addEventListener("click", () => {
+          candleStates.forEach((_, idx) => {
+            candleStates[idx] = true;
+            const flame = document.getElementById(`flame-${idx}`);
+            const smoke = document.getElementById(`smoke-${idx}`);
+            if (flame) flame.classList.remove("extinguished");
+            if (smoke) smoke.classList.remove("active");
+          });
+          updateCakeUI(false);
+        });
+
+        /* ===================================================================
+         7. "24 REASONS I LOVE YOU" SWIPEABLE CARD DECK
+      ==================================================================== */
+        const reasonCounter = document.getElementById("reasonCounter");
+        const reasonProgress = document.getElementById("reasonProgress");
+        const reasonContent = document.getElementById("reasonContent");
+        const reasonEmoji = document.getElementById("reasonEmoji");
+        const reasonText = document.getElementById("reasonText");
+        const reasonCard = document.getElementById("reasonCard");
+        const prevReasonBtn = document.getElementById("prevReasonBtn");
+        const nextReasonBtn = document.getElementById("nextReasonBtn");
+        const randomReasonBtn = document.getElementById("randomReasonBtn");
+
+        function renderReason(index, direction) {
+          const total = REASONS_I_LOVE_YOU.length;
+          currentReasonIndex = (index + total) % total;
+          const item = REASONS_I_LOVE_YOU[currentReasonIndex];
+
+          reasonCounter.textContent = `${formatNumber(currentReasonIndex + 1)} / ${formatNumber(total)}`;
+          reasonProgress.style.width = `${((currentReasonIndex + 1) / total) * 100}%`;
+
+          reasonContent.classList.remove("slide-next", "slide-prev");
+          void reasonContent.offsetWidth;
+
+          reasonEmoji.textContent = item.emoji;
+          reasonText.textContent =
+            currentLang === "my" ? item.my : `“${item.en}”`;
+
+          if (direction === "next") reasonContent.classList.add("slide-next");
+          else if (direction === "prev")
+            reasonContent.classList.add("slide-prev");
+        }
+
+        prevReasonBtn.addEventListener("click", () =>
+          renderReason(currentReasonIndex - 1, "prev"),
+        );
+        nextReasonBtn.addEventListener("click", () =>
+          renderReason(currentReasonIndex + 1, "next"),
+        );
+        randomReasonBtn.addEventListener("click", () => {
+          let nextIdx = currentReasonIndex;
+          while (nextIdx === currentReasonIndex) {
+            nextIdx = Math.floor(Math.random() * REASONS_I_LOVE_YOU.length);
+          }
+          renderReason(nextIdx, "next");
+        });
+
+        // Touch Swipe Support (Left/Right) for Mobile
+        let touchStartX = 0;
+        let touchStartY = 0;
+        reasonCard.addEventListener(
+          "touchstart",
+          (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+          },
+          { passive: true },
+        );
+
+        reasonCard.addEventListener(
+          "touchend",
+          (e) => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            const dy = e.changedTouches[0].screenY - touchStartY;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+              if (dx < 0) renderReason(currentReasonIndex + 1, "next");
+              else renderReason(currentReasonIndex - 1, "prev");
+            }
+          },
+          { passive: true },
+        );
+
+        /* ===================================================================
+         8. INTERACTIVE UNFOLDING LOVE LETTER MODAL
+      ==================================================================== */
+        const openLetterCard = document.getElementById("openLetterCard");
+        const letterModal = document.getElementById("letterModal");
+        const letterModalContent =
+          document.getElementById("letterModalContent");
+        const closeLetterBtn = document.getElementById("closeLetterBtn");
+        const closeLetterBottomBtn = document.getElementById(
+          "closeLetterBottomBtn",
+        );
+
+        function openLetterModal() {
+          openLetterCard.classList.add("opening");
+          letterModal.classList.remove("hidden");
+          letterModal.classList.add("flex");
+          letterModal.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+
+          requestAnimationFrame(() => {
+            letterModal.classList.remove("opacity-0");
+            letterModalContent.classList.remove("scale-95");
+            letterModalContent.classList.add("scale-100");
+          });
+          playMagicalChime();
+        }
+
+        function closeLetterModal() {
+          openLetterCard.classList.remove("opening");
+          letterModal.classList.add("opacity-0");
+          letterModalContent.classList.remove("scale-100");
+          letterModalContent.classList.add("scale-95");
+          letterModal.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+
+          setTimeout(() => {
+            letterModal.classList.add("hidden");
+            letterModal.classList.remove("flex");
+          }, 300);
+        }
+
+        openLetterCard.addEventListener("click", openLetterModal);
+        openLetterCard.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLetterModal();
+          }
+        });
+        closeLetterBtn.addEventListener("click", closeLetterModal);
+        closeLetterBottomBtn.addEventListener("click", closeLetterModal);
+        letterModal.addEventListener("click", (e) => {
+          if (e.target === letterModal) closeLetterModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !letterModal.classList.contains("hidden")) {
+            closeLetterModal();
+          }
+        });
+
+        /* ===================================================================
+         9. FLOATING CELEBRATION BUTTON (CONFETTI + HEARTS)
+      ==================================================================== */
+        function spawnFloatingHearts() {
+          const hearts = ["💖", "✨", "🩷", "🥂", "🤍"];
+          for (let i = 0; i < 8; i++) {
+            const el = document.createElement("span");
+            el.className = "floating-heart";
+            el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            el.style.right = `${18 + Math.random() * 88}px`;
+            el.style.fontSize = `${18 + Math.random() * 14}px`;
+            el.style.animationDelay = `${i * 0.11}s`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 3400);
+          }
+        }
+
+        celebrateBtn.addEventListener("click", () => {
+          const rect = celebrateBtn.getBoundingClientRect();
+          launchConfetti(rect.left + rect.width / 2, rect.top, 60, 12);
+          spawnFloatingHearts();
+          playMagicalChime();
+        });
+
+        /* ===================================================================
+         INITIALIZATION
+      ==================================================================== */
+        window.addEventListener("resize", () => {
+          resizeStarCanvas();
+          resizeConfettiCanvas();
+        });
+
+        window.onload = function () {
+          applyLanguage("my"); // Start in Burmese (my)
+          resizeStarCanvas();
+          resizeConfettiCanvas();
+          requestAnimationFrame(animateStars);
+        };
+      })();
+    </script>
+  </body>
+</html>
